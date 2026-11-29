@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PATATI PATATÁ — JOGO: O GATO MEBOLO
+   PATATI PATATÁ — JOGO: O GATO TOM
    Arquivo: js/games/gatoMebolo.js
    Consciência lexical: organizar frases, separar palavras aglutinadas
    e identificar palavras grudadas (10 atividades progressivas).
@@ -8,7 +8,7 @@
 (function () {
   const TEXT = {
     ordenar: {
-      prompt: 'Monte a frase do Mebolo!',
+      prompt: 'Monte a frase do gato Tom!',
       hint: 'Ouça a frase e toque nas palavras na ordem certa.',
       instruction: 'Ouça a frase e toque nas palavras na ordem certa.',
       balloon: 'Miau! Ouça a minha frase e me ajude a organizar as palavras.'
@@ -32,10 +32,10 @@
     { type: 'ordenar', words: ['O', 'gato', 'bebe', 'leite.'] },
     { type: 'ordenar', words: ['A', 'bola', 'é', 'azul.'] },
     { type: 'separar', words: ['O', 'gato', 'bebe.'] },
-    { type: 'ordenar', words: ['Mebolo', 'gosta', 'de', 'peixe.'] },
+    { type: 'ordenar', words: ['Tom', 'gosta', 'de', 'peixe.'] },
     { type: 'separar', words: ['Eu', 'amo', 'ler.'] },
     { type: 'encontrar', words: ['A', 'menina', 'comeuo', 'bolo.'], wrongIndex: 2, fix: ['comeu', 'o'] },
-    { type: 'separar', words: ['O', 'Mebolo', 'é', 'um', 'gatinho.'] },
+    { type: 'separar', words: ['O', 'Tom', 'é', 'um', 'gatinho.'] },
     { type: 'encontrar', words: ['Vamos', 'brincarno', 'parque.'], wrongIndex: 1, fix: ['brincar', 'no'] },
     { type: 'ordenar', words: ['O', 'gatinho', 'dorme', 'na', 'caixa', 'amarela.'] },
     { type: 'separar', words: ['O', 'gatinho', 'brinca', 'com', 'a', 'bola', 'vermelha.'] }
@@ -53,14 +53,14 @@
       super({
         id: 'mebolo',
         view: 'game-mebolo',
-        theme: 'mebolo',
-        title: 'O Gato Mebolo',
+        theme: 'Tom',
+        title: 'O Gato Tom',
         icon: '🐱',
         subtitle: 'Separe e organize as palavras!',
-        instruction: 'Ajude o Mebolo a separar e organizar as palavras!',
-        intro: 'Oi! Eu sou o gato Mebolo! Vamos separar e organizar palavras juntos?',
+        instruction: 'Ajude o Tom a separar e organizar as palavras!',
+        intro: 'Oi! Eu sou o gato Tom! Vamos separar e organizar palavras juntos?',
         heroImage: 'assets/images/jogos/illust_jogo2.png',
-        heroAlt: 'O Gato Mebolo',
+        heroAlt: 'O Gato Tom',
         resultTitle: 'Miau! Você conseguiu!',
         activities: ACTIVITIES
       });

@@ -658,3 +658,41 @@
 .pp-game-modal-overlay.active .pp-game-modal {
   transform: scale(1);
 }
+
+/* =============================================================
+   BOTÃO DA MÚSICA DE FUNDO (cabeçalho)
+   =========================================================
+*/
+.pp-music-btn {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  border-radius: 50%;
+  border: 0.1875rem solid #ffffff;
+  background: linear-gradient(180deg, #ffe07a 0%, #ffb52e 100%);
+  box-shadow: 0 0.25rem 0 #d98a00, 0 0.375rem 0.75rem rgba(217, 138, 0, 0.3);
+  color: #7a4a00;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--pp-transition-bounce);
+}
+.pp-music-btn:hover { transform: scale(1.1); }
+.pp-music-btn:focus-visible { outline: 0.25rem solid #0284c7; outline-offset: 0.1875rem; }
+
+.pp-music-btn.is-off {
+  background: linear-gradient(180deg, #eef2f7 0%, #cbd5e1 100%);
+  box-shadow: 0 0.25rem 0 #94a3b8;
+  color: #64748b;
+}
+.pp-music-btn.is-off::after {
+  content: '';
+  position: absolute;
+  width: 0.1875rem;
+  height: 68%;
+  border-radius: 0.125rem;
+  background: #ef4444;
+  transform: rotate(45deg);
+}

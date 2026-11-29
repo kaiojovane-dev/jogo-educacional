@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="guiBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff6b6b"/>
+      <stop offset="100%" stop-color="#b91c1c"/>
+    </linearGradient>
+    <filter id="guiShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f3d79" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <ellipse cx="100" cy="186" rx="64" ry="8" fill="#0f3d79" opacity="0.12"/>
+  <g filter="url(#guiShadow)">
+    <g transform="rotate(35 100 100)">
+      <rect x="92" y="34" width="16" height="92" rx="3" fill="#b45f1b" stroke="#7a3f0f" stroke-width="2"/>
+      <rect x="94" y="34" width="12" height="92" fill="#5b2a0c"/>
+      <path d="M94 48 H106 M94 62 H106 M94 76 H106 M94 90 H106 M94 104 H106" stroke="#e5e7eb" stroke-width="1.6"/>
+      <rect x="88" y="6" width="24" height="34" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="84" cy="14" r="3.5" fill="#cbd5e1"/>
+      <circle cx="84" cy="26" r="3.5" fill="#cbd5e1"/>
+      <circle cx="116" cy="14" r="3.5" fill="#cbd5e1"/>
+      <circle cx="116" cy="26" r="3.5" fill="#cbd5e1"/>
+      <path d="M100 112 C70 100 56 128 62 150 C66 172 84 184 100 184 C116 184 134 172 138 150 C144 128 130 100 100 112 Z" fill="url(#guiBody)" stroke="#7f1d1d" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M100 118 C84 112 74 126 78 142" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.35" stroke-linecap="round"/>
+      <rect x="86" y="130" width="28" height="8" rx="3" fill="#1e293b"/>
+      <rect x="86" y="146" width="28" height="8" rx="3" fill="#1e293b"/>
+      <rect x="82" y="164" width="36" height="5" rx="2.5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>
+      <circle cx="124" cy="150" r="4.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+      <circle cx="124" cy="164" r="4.5" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+      <path d="M97 22 V166 M100 22 V166 M103 22 V166" stroke="#f8fafc" stroke-width="0.9" opacity="0.9"/>
+    </g>
+  </g>
+</svg>

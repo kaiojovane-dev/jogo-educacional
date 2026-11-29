@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="araraRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff7a7a"/>
+      <stop offset="100%" stop-color="#d91f2f"/>
+    </linearGradient>
+    <linearGradient id="araraBlue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5cc8ff"/>
+      <stop offset="100%" stop-color="#1c6fd8"/>
+    </linearGradient>
+    <filter id="araraShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f3d79" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <ellipse cx="100" cy="188" rx="60" ry="7" fill="#0f3d79" opacity="0.12"/>
+  <g filter="url(#araraShadow)">
+    <path d="M30 168 Q100 158 172 170" stroke="#7a4520" stroke-width="10" stroke-linecap="round" fill="none"/>
+    <path d="M94 128 C84 158 82 180 90 192 C98 196 104 190 106 176 C108 160 106 142 106 128 Z" fill="url(#araraBlue)" stroke="#124e9a" stroke-width="2"/>
+    <path d="M82 128 C68 156 66 176 74 188 C82 190 90 180 92 166 C94 150 92 138 92 128 Z" fill="url(#araraRed)" stroke="#9f1239" stroke-width="2"/>
+    <ellipse cx="100" cy="100" rx="38" ry="52" fill="url(#araraRed)" stroke="#9f1239" stroke-width="2"/>
+    <path d="M70 84 C54 114 64 146 90 156 C98 132 98 104 92 80 Z" fill="url(#araraBlue)" stroke="#124e9a" stroke-width="2"/>
+    <path d="M70 84 C66 94 64 102 64 112 C74 112 86 108 94 104 C94 96 94 88 92 80 Z" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+    <circle cx="102" cy="52" r="30" fill="url(#araraRed)" stroke="#9f1239" stroke-width="2"/>
+    <ellipse cx="110" cy="57" rx="17" ry="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <path d="M100 62 Q108 64 118 62 M102 68 Q110 70 118 68" stroke="#cbd5e1" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="112" cy="50" r="6.5" fill="#1e293b"/>
+    <circle cx="114" cy="48" r="2" fill="#ffffff"/>
+    <path d="M118 40 C148 30 166 54 144 80 C138 70 128 62 116 60 Z" fill="#fef3c7" stroke="#a16207" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M122 64 C132 66 140 72 144 80 C134 86 124 78 122 64 Z" fill="#475569" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M92 150 L90 166 M108 150 L110 166" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

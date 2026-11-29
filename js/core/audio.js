@@ -5,6 +5,15 @@
    SpeechSynthesis (pt-BR) com volume geral e controle de mudo.
    ========================================================================== */
 
+// Volume da música de fundo em cada tela.
+// 'jogo' vale para as telas dos jogos: 0 = sem música, para a criança ouvir bem a voz.
+// Se quiser música bem baixinha dentro dos jogos, use um valor pequeno, como 0.03.
+const PP_MUSIC_VOLUMES = {
+  inicio: 0.18,
+  jogos: 0.18,
+  jogo: 0
+};
+
 class PPAudioSystem {
   constructor() {
     this.ctx = null;
@@ -26,6 +35,18 @@ class PPAudioSystem {
     Object.values(this.audioCache).forEach((a) => {
       a.preload = 'auto';
     });
+
+    // Música de fundo (em loop) com entrada e saída suaves
+    this.music = new Audio('assets/audio/musica_fundo.mp3');
+    this.music.loop = true;
+    this.music.preload = 'auto';
+    this.music.volume = 0;
+    this.musicOn = this.readPref('pp_music') !== 'off';
+    this.musicLevel = 0;
+    this.musicFade = null;
+    this.waitingInteraction = false;
+    // Para a música quando a aba fica em segundo plano e volta quando a criança retorna
+    document.addEventListener('visibilitychange', () => this.updateMusic());
 
     // Inicializa voz pt-BR quando disponível
     if (this.synth) {
@@ -87,6 +108,7 @@ class PPAudioSystem {
       this.stopSpeech();
       Object.values(this.audioCache).forEach((a) => a.pause());
     }
+    this.updateMusic();
     window.dispatchEvent(new CustomEvent('pp:audio', { detail: { muted: this.muted, volume: this.volume } }));
   }
 
@@ -105,11 +127,75 @@ class PPAudioSystem {
     Object.values(this.audioCache).forEach((a) => {
       a.volume = this.volume;
     });
+    this.updateMusic();
     window.dispatchEvent(new CustomEvent('pp:audio', { detail: { muted: this.muted, volume: this.volume } }));
   }
 
   canPlay() {
     return !this.muted && this.volume > 0;
+  }
+  // ----------------
+  // Música de fundo
+  // ----------------
+  
+  isMusicOn() {
+    return this.musicOn;
+  }
+
+  toggleMusic() {
+    this.musicOn = !this.musicOn;
+    this.writePref('pp_music', this.musicOn ? 'on' : 'off');
+    this.updateMusic();
+    return this.musicOn;
+  }
+
+  // Chamado a cada troca de tela: define o volume da música para aquela tela
+  setMusicContext(viewName) {
+    const view = String(viewName || '');
+    this.musicLevel = view.startsWith('game-') ? PP_MUSIC_VOLUMES.jogo : (PP_MUSIC_VOLUMES[view] || 0);
+    this.updateMusic();
+  }
+
+  updateMusic() {
+    if (!this.music) return;
+    const audible = this.musicOn && !this.muted && !document.hidden;
+    const target = audible ? this.musicLevel * this.volume : 0;
+    if (target > 0) this.startMusic();
+    this.fadeMusicTo(target);
+  }
+
+  startMusic() {
+    if (!this.music.paused) return;
+    const playing = this.music.play();
+    // Navegadores só liberam áudio depois do primeiro toque/clique da criança
+    if (playing && playing.catch) playing.catch(() => this.waitForInteraction());
+  }
+
+  waitForInteraction() {
+    if (this.waitingInteraction) return;
+    this.waitingInteraction = true;
+    const retry = () => {
+      this.waitingInteraction = false;
+      document.removeEventListener('pointerdown', retry);
+      document.removeEventListener('keydown', retry);
+      this.updateMusic();
+    };
+    document.addEventListener('pointerdown', retry);
+    document.addEventListener('keydown', retry);
+  }
+
+  fadeMusicTo(target) {
+    clearInterval(this.musicFade);
+    this.musicFade = setInterval(() => {
+      const diff = target - this.music.volume;
+      if (Math.abs(diff) <= 0.01) {
+        this.music.volume = Math.min(1, Math.max(0, target));
+        clearInterval(this.musicFade);
+        if (target === 0) this.music.pause();
+        return;
+      }
+      this.music.volume = Math.min(1, Math.max(0, this.music.volume + Math.sign(diff) * 0.01));
+    }, 50);
   }
 
   // Toca arquivo local com reserva sintetizada pela Web Audio API

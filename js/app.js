@@ -21,6 +21,7 @@
       this.trackHeaderHeight();
       this.bindNavigation();
       this.bindDetetives();
+      this.bindMusic();
     }
 
     // O cabeçalho fixo muda de altura conforme a tela (uma ou duas linhas);
@@ -73,6 +74,8 @@
       }
 
       if (viewName === 'conquistas' && window.ppConquistas) window.ppConquistas.render();
+      // Música de fundo só nas telas iniciais (início e jogos)
+      if (window.ppAudio) window.ppAudio.setMusicContext(viewName);
     }
 
     openGame(gameId) {
@@ -116,6 +119,26 @@
       document.querySelectorAll('[data-open-game]').forEach((btn) => {
         btn.addEventListener('click', () => this.openGame(btn.getAttribute('data-open-game')));
       });
+    }
+
+    // Botão que liga e desliga a música de fundo + música da tela inicial
+    bindMusic() {
+      const audio = window.ppAudio;
+      if (!audio) return;
+      const btn = document.getElementById('btn-music-toggle');
+      const sync = () => {
+        if (!btn) return;
+        const on = audio.isMusicOn();
+        btn.classList.toggle('is-off', !on);
+        btn.setAttribute('aria-pressed', String(on));
+        btn.title = on ? 'Desligar a música' : 'Ligar a música';
+      };
+      btn?.addEventListener('click', () => {
+        audio.toggleMusic();
+        sync();
+      });
+      sync();
+      audio.setMusicContext(this.current);
     }
 
     // Controles do jogo Detetives dos Sons (marcação estática no index.html)
