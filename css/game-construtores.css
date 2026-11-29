@@ -206,3 +206,5 @@
   .pp-cw-board { gap: 0.35rem; padding: 0.55rem; }
 }
 
+/* Patati ajudante escondido até a palavra ser montada */
+.pp-cw-helper[hidden] { display: none; }

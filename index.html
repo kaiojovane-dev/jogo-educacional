@@ -333,13 +333,6 @@
           
           <!-- ESTÁGIO DA ATIVIDADE EM ANDAMENTO -->
           <div id="detetives-game-stage" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-            
-            <!-- Tags Fonéticas Superiores (Ex: SS + Som Vermelho + Joinha) -->
-            <div class="pp-detetive-tags-row">
-              <span class="pp-phoneme-pill" id="detetives-phoneme-tag">Pista: SS</span>
-              <button class="pp-mini-audio-btn" id="btn-detetives-phoneme-sound" title="Ouvir o som do fonema">🔊</button>
-              <span class="pp-mini-like-badge" title="Muito bem!">👍</span>
-            </div>
 
             <!-- Área da Figura Central (Vassoura, Borboleta, etc.) -->
             <div class="pp-detetive-figure-box" id="detetives-figure-content" title="Clique para ouvir a palavra!"></div>
@@ -352,7 +345,6 @@
 
             <!-- Pergunta Principal e Subtítulo -->
             <h2 class="pp-detetive-question-title" id="detetives-question-text">Qual palavra está escrita corretamente?</h2>
-            <p class="pp-detetive-question-sub" id="detetives-sub-text">Observe a figura e escolha a palavra certa!</p>
 
             <!-- Grade com as 4 Alternativas de Resposta -->
             <div class="pp-detetive-options-grid" id="detetives-options-grid"></div>
@@ -475,6 +467,13 @@
           <section class="pp-panel-cloud pp-cq-section" aria-labelledby="cq-games-title">
             <h2 class="pp-section-title" id="cq-games-title">Meus jogos</h2>
             <div class="pp-cq-games" id="cq-game-list"></div>
+          </section>
+
+          <section class="pp-panel-cloud pp-cq-section" aria-labelledby="cq-diff-title">
+            <h2 class="pp-section-title" id="cq-diff-title">Dificuldades do aluno <span class="pp-section-count" id="cq-diff-count">0 erros</span></h2>
+            <p class="pp-cq-diff-intro">Área do professor: veja em quais assuntos o aluno mais errou e quais atividades ele errou.</p>
+            <div class="pp-cq-diff" id="cq-diff-list"></div>
+            <button class="pp-btn pp-btn--soft pp-cq-diff-clear" id="cq-diff-clear" type="button" hidden>Limpar histórico de erros</button>
           </section>
 
         </div>

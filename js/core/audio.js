@@ -11,6 +11,8 @@
 const PP_MUSIC_VOLUMES = {
   inicio: 0.18,
   jogos: 0.18,
+  conquistas: 0.18,
+  sobre: 0.18,
   jogo: 0
 };
 

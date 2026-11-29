@@ -58,6 +58,7 @@
 
   const ACTIVITIES_PER_GAME = 10;
   const MAX_STARS = 3;
+    const MAX_MISTAKES = 400; // limite de erros diferentes guardados (os mais antigos saem primeiro)
 
   function emptyState() {
     return {
@@ -67,7 +68,8 @@
       correctAnswers: 0,
       streak: 0,
       bestStreak: 0,
-      achievements: {}
+      achievements: {},
+      mistakes: {}
     };
   }
 
@@ -101,6 +103,21 @@
           bestCorrect: Math.min(ACTIVITIES_PER_GAME, toInt(g.bestCorrect)),
           bestStars: Math.min(MAX_STARS, toInt(g.bestStars)),
           lastPlayed: typeof g.lastPlayed === 'string' ? g.lastPlayed : null
+        };
+      });
+    }
+    
+        // Erros do aluno (por jogo, assunto e atividade)
+    if (raw.mistakes && typeof raw.mistakes === 'object') {
+      Object.entries(raw.mistakes).slice(0, MAX_MISTAKES).forEach(([key, m]) => {
+        if (!m || typeof m !== 'object' || !GAMES.some((g) => g.id === m.game)) return;
+        state.mistakes[key] = {
+          game: m.game,
+          topic: String(m.topic || 'Geral').slice(0, 60),
+          item: String(m.item || '').slice(0, 80),
+          chosen: String(m.chosen || '').slice(0, 80),
+          count: Math.max(1, toInt(m.count, 1)),
+          last: typeof m.last === 'string' ? m.last : null
         };
       });
     }
@@ -180,6 +197,49 @@
       this.persist();
     }
 
+        // Guarda um erro: assunto (ex.: "R / RR"), atividade errada e a resposta que o aluno deu
+    recordMistake(gameId, { topic, item, chosen } = {}) {
+      const t = String(topic || 'Geral').slice(0, 60);
+      const i = String(item || '').slice(0, 80);
+      const key = `${gameId}|${t}|${i}`;
+      const prev = this.state.mistakes[key];
+      this.state.mistakes[key] = {
+        game: gameId,
+        topic: t,
+        item: i,
+        chosen: String(chosen || '').slice(0, 80),
+        count: (prev ? prev.count : 0) + 1,
+        last: new Date().toISOString()
+      };
+      const keys = Object.keys(this.state.mistakes);
+      if (keys.length > MAX_MISTAKES) {
+        keys.sort((a, b) => String(this.state.mistakes[a].last).localeCompare(String(this.state.mistakes[b].last)));
+        keys.slice(0, keys.length - MAX_MISTAKES).forEach((k) => delete this.state.mistakes[k]);
+      }
+      this.persist();
+    }
+
+    // Erros agrupados por assunto, do que mais errou para o que menos errou
+    getMistakes() {
+      const byTopic = {};
+      let total = 0;
+      Object.values(this.state.mistakes).forEach((m) => {
+        const game = GAMES.find((g) => g.id === m.game);
+        const group = byTopic[m.topic] || (byTopic[m.topic] = { topic: m.topic, count: 0, items: [] });
+        group.count += m.count;
+        total += m.count;
+        group.items.push({ game: m.game, gameName: game ? game.name : '', item: m.item, chosen: m.chosen, count: m.count, last: m.last });
+      });
+      const topics = Object.values(byTopic).sort((a, b) => b.count - a.count);
+      topics.forEach((t) => t.items.sort((a, b) => b.count - a.count));
+      return { total, topics };
+    }
+
+    clearMistakes() {
+      this.state.mistakes = {};
+      this.persist();
+    }
+    
     // Uma atividade concluída (acertada ou com resposta revelada)
     recordActivity(firstTryCorrect) {
       this.state.activitiesAnswered += 1;

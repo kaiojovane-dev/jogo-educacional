@@ -158,10 +158,6 @@
         if (window.ppAudio) window.ppAudio.speakInstruction('Preste atenção e clique na palavra escrita corretamente!');
       });
 
-      document.getElementById('btn-detetives-phoneme-sound')?.addEventListener('click', () => {
-        if (window.ppDetetivesGame) window.ppDetetivesGame.speakPhoneme();
-      });
-
       document.getElementById('detetives-figure-content')?.addEventListener('click', () => {
         if (window.ppDetetivesGame) window.ppDetetivesGame.speakCurrentWord();
       });

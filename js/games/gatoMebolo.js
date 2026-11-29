@@ -9,21 +9,24 @@
   const TEXT = {
     ordenar: {
       prompt: 'Monte a frase do gato Tom!',
-      hint: 'Ouça a frase e toque nas palavras na ordem certa.',
+      hint: '',
       instruction: 'Ouça a frase e toque nas palavras na ordem certa.',
-      balloon: 'Miau! Ouça a minha frase e me ajude a organizar as palavras.'
+      topic: 'Ordem das palavras na frase',
+      balloon: ''
     },
     separar: {
       prompt: 'Separe as palavras!',
-      hint: 'As palavras ficaram grudadas. Toque nos espaços entre as letras para separar.',
+      hint: '',
       instruction: 'As palavras ficaram grudadas! Toque entre as letras para separar cada palavra.',
-      balloon: 'Miau! Minhas palavras grudaram. Você me ajuda a separar?'
+      topic: 'Separar palavras',
+      balloon: ''
     },
     encontrar: {
       prompt: 'Encontre as palavras grudadas!',
-      hint: 'Duas palavras ficaram juntas. Toque no bloco errado.',
+      hint: '',
       instruction: 'Leia a frase e toque no bloco em que duas palavras ficaram grudadas.',
-      balloon: 'Miau! Tem duas palavras grudadas nesta frase. Você encontra?'
+      topic: 'Palavras grudadas',
+      balloon: ''
     }
   };
 
@@ -98,7 +101,9 @@
       });
 
       const balloon = ppEl('div', 'pp-mb-balloon');
-      balloon.appendChild(ppEl('p', 'pp-mb-balloon__text', activity.balloon));
+      // Sem texto no balão: fica só o botão de ouvir, grande e centralizado
+      if (activity.balloon) balloon.appendChild(ppEl('p', 'pp-mb-balloon__text', activity.balloon));
+      else balloon.classList.add('pp-mb-balloon--solo');
       const listen = ppEl('button', 'pp-btn-listen-again');
       listen.type = 'button';
       listen.innerHTML = `${PP_ICONS.speaker}<span>Ouvir a frase</span>`;
@@ -141,10 +146,12 @@
       const bank = ppEl('div', 'pp-mb-bank');
       bank.setAttribute('aria-label', 'Palavras disponíveis');
       const { actions, confirm } = this.makeActions(
-        () => { placed = []; this.clearFeedbackIfError(); draw(); },
+        // Limpar tira uma palavra por vez (a última colocada)
+        () => { placed.pop(); this.clearFeedbackIfError(); draw(); },
         () => {
           const ok = placed.map((p) => p.text).join(' ') === activity.words.join(' ');
           this.submit(ok, {
+            chosen: placed.map((p) => p.text).join(' '),
             success: `Isso! "${activity.sentence}"`,
             error: 'A ordem ainda não está certa. Ouça a frase de novo!',
             reveal: `A frase certa é: "${activity.sentence}"`
@@ -214,7 +221,15 @@
         () => { cuts.clear(); this.clearFeedbackIfError(); draw(); },
         () => {
           const ok = cuts.size === expected.size && [...expected].every((c) => cuts.has(c));
+          const sortedCuts = [...cuts].sort((a, b) => a - b);
+          let from = 0;
+          const made = [...sortedCuts, letters.length].map((end) => {
+            const word = letters.slice(from, end).join('');
+            from = end;
+            return word;
+          });
           this.submit(ok, {
+            chosen: made.join(' '),
             success: `Muito bem! "${activity.sentence}"`,
             error: 'Quase! Confira onde cada palavra começa e termina.',
             reveal: `As palavras são: "${activity.sentence}"`
@@ -290,6 +305,7 @@
             this.later(() => chip.classList.remove('is-wrong'), 600);
           }
           this.submit(ok, {
+            chosen: text,
             success: `Você achou! O certo é "${activity.fix.join(' ')}": ${activity.sentence}`,
             successSpeech: `Você achou! O certo é ${activity.fix.join(' ')}. ${activity.sentence}`,
             error: `"${text}" está escrito certinho. Procure duas palavras juntas!`,

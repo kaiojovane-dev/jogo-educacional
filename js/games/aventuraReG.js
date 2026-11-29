@@ -59,6 +59,7 @@
       rule: 'Entre vogais, o som forte do R se escreve com RR: CACHORRO.'
     }
   ].map((a) => Object.assign({
+    topic: { R: 'R / RR', RR: 'R / RR', G: 'G / GU', GU: 'G / GU', C: 'C / QU', QU: 'C / QU' }[a.answer],
     prompt: 'Complete a palavra da placa!',
     // A frase escrita mostra a lacuna; somente o áudio diz a palavra inteira
     hint: a.context.replace('{w}', a.pattern.replace('_', '__')),
@@ -207,6 +208,7 @@
             }, 900);
           }
           this.submit(ok, {
+            chosen: opt,
             success: `Isso! ${activity.word}. ${activity.rule}`,
             successSpeech: `Isso! ${activity.word.toLowerCase()}! ${activity.rule}`,
             error: `Com ${opt} a palavra não fica certa. Ouça de novo e tente outra opção!`,
