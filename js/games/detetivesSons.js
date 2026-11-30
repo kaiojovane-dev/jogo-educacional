@@ -197,14 +197,6 @@ class DetetivesDosSonsGame {
     }
   }
 
-  // Reproduz o fonema de foco da atividade
-  speakPhoneme() {
-    const round = this.getCurrentRound();
-    if (round && window.ppAudio) {
-      window.ppAudio.speak(`Pista sonora: fonema ${round.phoneme}!`);
-    }
-  }
-
   // Renderiza a rodada atual
   renderRound() {
     const round = this.getCurrentRound();
@@ -220,11 +212,7 @@ class DetetivesDosSonsGame {
     if (stageEl) stageEl.style.display = 'flex';
     if (resultEl) resultEl.style.display = 'none';
 
-    // 1. Atualiza Tag Fonética Superior
-    const phonemeEl = document.getElementById('detetives-phoneme-tag');
-    if (phonemeEl) phonemeEl.textContent = `Pista: ${round.phoneme}`;
-
-    // 2. Atualiza Figura Central com Lupa de Investigação e Botão de Ouvir
+    // 1. Atualiza Figura Central com Lupa de Investigação e Botão de Ouvir
     const figureEl = document.getElementById('detetives-figure-content');
     if (figureEl) {
       figureEl.innerHTML = `
@@ -235,14 +223,14 @@ class DetetivesDosSonsGame {
       `;
     }
 
-    // 3. Atualiza Textos da Pergunta e Subtítulo
+    // 2. Atualiza Textos da Pergunta
     const questionEl = document.getElementById('detetives-question-text');
     if (questionEl) questionEl.textContent = round.question;
 
     const subEl = document.getElementById('detetives-sub-text');
     if (subEl) subEl.textContent = round.subtitle;
 
-    // 4. Atualiza Indicadores de Progresso
+    // 3. Atualiza Indicadores de Progresso
     const roundCounter = document.getElementById('detetives-round-counter');
     if (roundCounter) {
       roundCounter.textContent = `RODADA ${this.currentIndex + 1} DE ${this.rounds.length}`;
@@ -266,7 +254,7 @@ class DetetivesDosSonsGame {
       window.ppComponents.renderStars(starsCounter, starCount, 3);
     }
 
-    // 5. Renderiza as 4 Alternativas
+    // 4. Renderiza as 4 Alternativas
     const optionsGrid = document.getElementById('detetives-options-grid');
     if (optionsGrid) {
       optionsGrid.innerHTML = '';
@@ -349,6 +337,7 @@ class DetetivesDosSonsGame {
       // Feedback de erro não-punitivo
       this.firstAttempt = false;
       window.ppProgress.recordAttempt(false);
+      window.ppProgress.recordMistake('detetives', { topic: `Som ${round.phoneme}`, item: round.word, chosen: selectedWord });
       btn.classList.add('is-wrong');
 
       if (window.ppAudio) {

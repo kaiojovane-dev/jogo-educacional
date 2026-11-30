@@ -128,10 +128,20 @@
         <!-- Área de Saudação do Usuário à direita -->
         <div style="display: flex; align-items: center; gap: 0.5rem;">
           
+          <!-- Liga e desliga a música de fundo -->
+          <button class="pp-music-btn" id="btn-music-toggle" type="button" aria-pressed="true" title="Desligar a música" aria-label="Música de fundo">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+          </button>
+
           <!-- Chip com Avatar Infantil, Boas-vindas e Estrela Sorridente -->
           <div class="pp-user-chip" id="user-profile-chip-global" title="Seu perfil de amiguinho!">
-            <div class="pp-user-chip__avatar">
-              <img src="assets/images/avatar/avatar_crianca.svg" alt="Avatar Infantil Amiguinho">
+            <div class="pp-user-chip__avatar-wrap">
+              <button class="pp-user-chip__avatar" id="btn-avatar-edit" type="button" title="Escolher meu personagem" aria-label="Escolher meu personagem" aria-haspopup="dialog">
+                <img data-pp-avatar src="assets/images/avatar/avatar_patati.svg" alt="Meu personagem">
+              </button>
+              <span class="pp-user-chip__edit" aria-hidden="true">✎</span>
             </div>
             <div class="pp-user-chip__info">
               <span class="pp-user-chip__greeting">Olá, amiguinho!</span>
@@ -209,19 +219,19 @@
             </button>
           </article>
 
-          <!-- Card 2: O Gato Mebolo (Verde) -->
+          <!-- Card 2: O Gato Tom (Verde) -->
           <article class="pp-game-card pp-game-card--green" data-game-target="2" id="card-game-2">
             <div class="pp-game-card__illustration">
-              <picture><source srcset="assets/images/jogos/illust_jogo2.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo2.png" alt="O Gato Mebolo" loading="lazy" decoding="async"></picture>
+              <picture><source srcset="assets/images/jogos/illust_jogo2.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo2.png" alt="O Gato Tom" loading="lazy" decoding="async"></picture>
             </div>
-            <div class="pp-game-card__badge">O Gato Mebolo</div>
+            <div class="pp-game-card__badge">O Gato Tom</div>
             <div class="pp-game-card__info">
               <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
               <span class="pp-game-card__value">Aglutinação e segmentação.</span>
               <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
               <span class="pp-game-card__value">Consciência lexical e segmentação de frases.</span>
             </div>
-            <button class="pp-game-card__btn" aria-label="Abrir jogo O Gato Mebolo">
+            <button class="pp-game-card__btn" aria-label="Abrir jogo O Gato Tom">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
@@ -247,19 +257,19 @@
             </button>
           </article>
 
-          <!-- Card 4: Aventura do Re G (Roxo) -->
+          <!-- Card 4: Aventura do R e G (Roxo) -->
           <article class="pp-game-card pp-game-card--purple" data-game-target="4" id="card-game-4">
             <div class="pp-game-card__illustration">
-              <picture><source srcset="assets/images/jogos/illust_jogo4.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo4.png" alt="Aventura do Re G" loading="lazy" decoding="async"></picture>
+              <picture><source srcset="assets/images/jogos/illust_jogo4.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo4.png" alt="Aventura do R e G" loading="lazy" decoding="async"></picture>
             </div>
-            <div class="pp-game-card__badge">Aventura do Re G</div>
+            <div class="pp-game-card__badge">Aventura do "R" e "G"</div>
             <div class="pp-game-card__info">
               <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
               <span class="pp-game-card__value">Regras contextuais.</span>
               <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
               <span class="pp-game-card__value">Ortografia contextual.</span>
             </div>
-            <button class="pp-game-card__btn" aria-label="Abrir jogo Aventura do Re G">
+            <button class="pp-game-card__btn" aria-label="Abrir jogo Aventura do R e G">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
@@ -326,13 +336,6 @@
           
           <!-- ESTÁGIO DA ATIVIDADE EM ANDAMENTO -->
           <div id="detetives-game-stage" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-            
-            <!-- Tags Fonéticas Superiores (Ex: SS + Som Vermelho + Joinha) -->
-            <div class="pp-detetive-tags-row">
-              <span class="pp-phoneme-pill" id="detetives-phoneme-tag">Pista: SS</span>
-              <button class="pp-mini-audio-btn" id="btn-detetives-phoneme-sound" title="Ouvir o som do fonema">🔊</button>
-              <span class="pp-mini-like-badge" title="Muito bem!">👍</span>
-            </div>
 
             <!-- Área da Figura Central (Vassoura, Borboleta, etc.) -->
             <div class="pp-detetive-figure-box" id="detetives-figure-content" title="Clique para ouvir a palavra!"></div>
@@ -345,7 +348,6 @@
 
             <!-- Pergunta Principal e Subtítulo -->
             <h2 class="pp-detetive-question-title" id="detetives-question-text">Qual palavra está escrita corretamente?</h2>
-            <p class="pp-detetive-question-sub" id="detetives-sub-text">Observe a figura e escolha a palavra certa!</p>
 
             <!-- Grade com as 4 Alternativas de Resposta -->
             <div class="pp-detetive-options-grid" id="detetives-options-grid"></div>
@@ -405,9 +407,9 @@
       <!-- ====================================================================
            4. JOGOS 2 A 5 (moldura e atividades montadas por js/core/gameBase.js)
            ==================================================================== -->
-      <section class="pp-view pp-game-view" id="view-game-mebolo" style="display: none;" aria-label="Jogo O Gato Mebolo"></section>
+      <section class="pp-view pp-game-view" id="view-game-mebolo" style="display: none;" aria-label="Jogo O Gato Tom"></section>
       <section class="pp-view pp-game-view" id="view-game-construtores" style="display: none;" aria-label="Jogo Construtores de Palavras"></section>
-      <section class="pp-view pp-game-view" id="view-game-aventura" style="display: none;" aria-label="Jogo Aventura do Re G"></section>
+      <section class="pp-view pp-game-view" id="view-game-aventura" style="display: none;" aria-label="Jogo Aventura do R e G"></section>
       <section class="pp-view pp-game-view" id="view-game-missao" style="display: none;" aria-label="Jogo Missão Palavra Mágica"></section>
 
 
@@ -419,7 +421,7 @@
 
           <header class="pp-panel-cloud pp-cq-hero">
             <div class="pp-cq-avatar">
-              <img src="assets/images/avatar/avatar_crianca.svg" alt="Avatar do jogador">
+              <img data-pp-avatar src="assets/images/avatar/avatar_patati.svg" alt="Avatar do jogador">
               <img src="assets/images/avatar/estrela_sorridente.svg" alt="" class="pp-cq-avatar__star">
             </div>
             <div class="pp-cq-hero__text">
@@ -468,6 +470,13 @@
           <section class="pp-panel-cloud pp-cq-section" aria-labelledby="cq-games-title">
             <h2 class="pp-section-title" id="cq-games-title">Meus jogos</h2>
             <div class="pp-cq-games" id="cq-game-list"></div>
+          </section>
+
+          <section class="pp-panel-cloud pp-cq-section" aria-labelledby="cq-diff-title">
+            <h2 class="pp-section-title" id="cq-diff-title">Dificuldades do aluno <span class="pp-section-count" id="cq-diff-count">0 erros</span></h2>
+            <p class="pp-cq-diff-intro">Área do professor: veja em quais assuntos o aluno mais errou e quais atividades ele errou.</p>
+            <div class="pp-cq-diff" id="cq-diff-list"></div>
+            <button class="pp-btn pp-btn--soft pp-cq-diff-clear" id="cq-diff-clear" type="button" hidden>Limpar histórico de erros</button>
           </section>
 
         </div>
@@ -536,7 +545,7 @@
               </article>
               <article class="pp-about-character pp-about-character--orange">
                 <div class="pp-about-character__art pp-about-character__art--contain"><img src="assets/images/personagens/mebolo.svg" alt="Gato Mebolo"></div>
-                <h3>Gato Mebolo</h3>
+                <h3>Gato Tom</h3>
                 <p>Um gatinho divertido que às vezes gruda as palavras e precisa de ajuda para separá-las e organizá-las.</p>
               </article>
             </div>
@@ -557,8 +566,8 @@
               <article class="pp-about-game" style="--cq-color: #54C96B;">
                 <picture><source srcset="assets/images/jogos/illust_jogo2.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo2.png" alt="" loading="lazy" decoding="async"></picture>
                 <div>
-                  <h3>O Gato Mebolo</h3>
-                  <p>Organize frases, separe palavras grudadas e encontre os erros do Mebolo.</p>
+                  <h3>O Gato Tom</h3>
+                  <p>Organize frases, separe palavras grudadas e encontre os erros do gato Tom.</p>
                   <span class="pp-skill-chip">Consciência lexical</span>
                 </div>
                 <button class="pp-btn pp-btn--blue" type="button" data-open-game="mebolo">Jogar</button>
@@ -575,7 +584,7 @@
               <article class="pp-about-game" style="--cq-color: #9364E8;">
                 <picture><source srcset="assets/images/jogos/illust_jogo4.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo4.png" alt="" loading="lazy" decoding="async"></picture>
                 <div>
-                  <h3>Aventura do Re G</h3>
+                  <h3>Aventura do R e G</h3>
                   <p>Siga a trilha da floresta completando as placas com R ou RR, G ou GU, C ou QU.</p>
                   <span class="pp-skill-chip">Ortografia contextual</span>
                 </div>
@@ -619,6 +628,7 @@
   <script src="js/core/progress.js?v=20261030j"></script>
   <script src="js/core/audio.js?v=20261030j"></script>
   <script src="js/core/components.js?v=20261030j"></script>
+  <script src="js/core/avatar.js?v=20261030j"></script>
   <script src="js/core/gameBase.js?v=20261030j"></script>
   <script src="js/games/detetivesSons.js?v=20261030j"></script>
   <script src="js/games/gatoMebolo.js?v=20261030j"></script>

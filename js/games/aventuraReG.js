@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PATATI PATATÁ — JOGO: AVENTURA DO RE G
+   PATATI PATATÁ — JOGO: AVENTURA DO R E G
    Arquivo: js/games/aventuraReG.js
    Trilha na floresta com 10 placas: ortografia contextual
    (R / RR, G / GU, C / QU). A cada acerto o Patati avança no caminho.
@@ -59,6 +59,7 @@
       rule: 'Entre vogais, o som forte do R se escreve com RR: CACHORRO.'
     }
   ].map((a) => Object.assign({
+    topic: { R: 'R / RR', RR: 'R / RR', G: 'G / GU', GU: 'G / GU', C: 'C / QU', QU: 'C / QU' }[a.answer],
     prompt: 'Complete a palavra da placa!',
     // A frase escrita mostra a lacuna; somente o áudio diz a palavra inteira
     hint: a.context.replace('{w}', a.pattern.replace('_', '__')),
@@ -68,20 +69,34 @@
 
   const STOPS = ACTIVITIES.length;
 
+  // Figura de cada palavra (animal ou objeto) mostrada ao lado da placa
+  const IMAGES = {
+    RATO: 'assets/images/aventura/rato.svg',
+    ARARA: 'assets/images/aventura/arara.svg',
+    CARRO: 'assets/images/aventura/carro.svg',
+    GATO: 'assets/images/aventura/gato.svg',
+    GUITARRA: 'assets/images/aventura/guitarra.svg',
+    CASA: 'assets/images/construtores/casa.svg',
+    QUEIJO: 'assets/images/aventura/queijo.svg',
+    FOGUETE: 'assets/images/detetives/foguete.jpg',
+    ESQUILO: 'assets/images/aventura/esquilo.svg',
+    CACHORRO: 'assets/images/aventura/cachorro.svg'
+  };
+
   class AventuraReGGame extends PPGameBase {
     constructor() {
       super({
         id: 'aventura',
         view: 'game-aventura',
         theme: 'aventura',
-        title: 'Aventura do Re G',
+        title: 'Aventura do R e G',
         icon: '🗺️',
-        titleBig: 'Re G',
+        titleBig: 'R e G',
         subtitle: 'Siga a trilha e complete as placas!',
         instruction: 'Leia a frase, ouça a palavra e escolha as letras que completam a placa.',
         intro: 'Vamos explorar a floresta! Complete as placas para seguir pela trilha.',
         heroImage: 'assets/images/jogos/illust_jogo4.png',
-        heroAlt: 'Aventura do Re G',
+        heroAlt: 'Aventura do R e G',
         resultTitle: 'Trilha completa!',
         activities: ACTIVITIES
       });
@@ -152,7 +167,21 @@
       listen.type = 'button';
       listen.innerHTML = `${PP_ICONS.speaker}<span>Ouvir a palavra</span>`;
       listen.addEventListener('click', () => window.ppAudio && window.ppAudio.speakWord(activity.word));
-      scene.append(sign, listen);
+      
+      // Figura do bicho ou objeto; ao clicar, a criança ouve o nome
+      const figure = ppEl('button', 'pp-ad-figure');
+      figure.type = 'button';
+      figure.title = 'Clique para ouvir o nome da figura';
+      figure.setAttribute('aria-label', 'Ouvir o nome da figura');
+      const pic = ppEl('img');
+      pic.src = ppAsset(IMAGES[activity.word]);
+      pic.alt = '';
+      figure.appendChild(pic);
+      figure.addEventListener('click', () => window.ppAudio && window.ppAudio.speakWord(activity.word));
+
+      const row = ppEl('div', 'pp-ad-row');
+      row.append(figure, sign);
+      scene.append(row, listen);
 
       const options = ppEl('div', `pp-ad-options pp-ad-options--${activity.options.length}`);
       const fill = (letters, cls) => {
@@ -179,6 +208,7 @@
             }, 900);
           }
           this.submit(ok, {
+            chosen: opt,
             success: `Isso! ${activity.word}. ${activity.rule}`,
             successSpeech: `Isso! ${activity.word.toLowerCase()}! ${activity.rule}`,
             error: `Com ${opt} a palavra não fica certa. Ouça de novo e tente outra opção!`,

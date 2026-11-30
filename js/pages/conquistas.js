@@ -32,6 +32,12 @@
         const view = document.getElementById('view-conquistas');
         if (view && view.style.display !== 'none') this.render();
       });
+      document.getElementById('cq-diff-clear')?.addEventListener('click', () => {
+        if (window.confirm('Apagar todo o histórico de erros do aluno?')) {
+          window.ppProgress.clearMistakes();
+          this.render();
+        }
+      });
     }
 
     render() {
@@ -53,6 +59,7 @@
 
       this.renderMedals();
       this.renderGames();
+      this.renderDifficulties();
     }
 
     setText(id, text) {
@@ -83,6 +90,45 @@
       });
     }
 
+    // Área do professor: assuntos em que o aluno mais errou e as atividades erradas
+    renderDifficulties() {
+      const list = document.getElementById('cq-diff-list');
+      if (!list) return;
+      const { total, topics } = window.ppProgress.getMistakes();
+      const plural = (n) => (n === 1 ? '1 erro' : `${n} erros`);
+      this.setText('cq-diff-count', plural(total));
+      const clear = document.getElementById('cq-diff-clear');
+      if (clear) clear.hidden = total === 0;
+      list.innerHTML = '';
+
+      if (!topics.length) {
+        list.appendChild(ppEl('p', 'pp-cq-diff-empty', 'Nenhum erro registrado ainda. Quando o aluno errar uma atividade, ela aparece aqui.'));
+        return;
+      }
+
+      const max = topics[0].count;
+      topics.forEach((t, index) => {
+        const box = ppEl('details', 'pp-cq-diff-topic');
+        box.open = index === 0;
+        const head = ppEl('summary', 'pp-cq-diff-topic__head');
+        const bar = ppEl('span', 'pp-cq-diff-topic__bar');
+        const fill = ppEl('span');
+        fill.style.width = `${Math.round((t.count / max) * 100)}%`;
+        bar.appendChild(fill);
+        head.append(ppEl('strong', 'pp-cq-diff-topic__name', t.topic), bar, ppEl('span', 'pp-cq-diff-topic__count', plural(t.count)));
+
+        const items = ppEl('ul', 'pp-cq-diff-items');
+        t.items.forEach((it) => {
+          const li = ppEl('li', 'pp-cq-diff-item');
+          const meta = `${it.gameName}${it.chosen ? ` · respondeu: ${it.chosen}` : ''}`;
+          li.append(ppEl('strong', 'pp-cq-diff-item__word', it.item), ppEl('span', 'pp-cq-diff-item__meta', meta), ppEl('span', 'pp-cq-diff-item__times', `${it.count}×`));
+          items.appendChild(li);
+        });
+        box.append(head, items);
+        list.appendChild(box);
+      });
+    }
+    
     renderGames() {
       const grid = document.getElementById('cq-game-list');
       if (!grid) return;
