@@ -137,8 +137,11 @@
 
           <!-- Chip com Avatar Infantil, Boas-vindas e Estrela Sorridente -->
           <div class="pp-user-chip" id="user-profile-chip-global" title="Seu perfil de amiguinho!">
-            <div class="pp-user-chip__avatar">
-              <img src="assets/images/avatar/avatar_crianca.svg" alt="Avatar Infantil Amiguinho">
+            <div class="pp-user-chip__avatar-wrap">
+              <button class="pp-user-chip__avatar" id="btn-avatar-edit" type="button" title="Escolher meu personagem" aria-label="Escolher meu personagem" aria-haspopup="dialog">
+                <img data-pp-avatar src="assets/images/avatar/avatar_patati.svg" alt="Meu personagem">
+              </button>
+              <span class="pp-user-chip__edit" aria-hidden="true">✎</span>
             </div>
             <div class="pp-user-chip__info">
               <span class="pp-user-chip__greeting">Olá, amiguinho!</span>
@@ -259,7 +262,7 @@
             <div class="pp-game-card__illustration">
               <picture><source srcset="assets/images/jogos/illust_jogo4.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo4.png" alt="Aventura do R e G" loading="lazy" decoding="async"></picture>
             </div>
-            <div class="pp-game-card__badge">Aventura do R e G</div>
+            <div class="pp-game-card__badge">Aventura do "R" e "G"</div>
             <div class="pp-game-card__info">
               <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
               <span class="pp-game-card__value">Regras contextuais.</span>
@@ -418,7 +421,7 @@
 
           <header class="pp-panel-cloud pp-cq-hero">
             <div class="pp-cq-avatar">
-              <img src="assets/images/avatar/avatar_crianca.svg" alt="Avatar do jogador">
+              <img data-pp-avatar src="assets/images/avatar/avatar_patati.svg" alt="Avatar do jogador">
               <img src="assets/images/avatar/estrela_sorridente.svg" alt="" class="pp-cq-avatar__star">
             </div>
             <div class="pp-cq-hero__text">
@@ -625,6 +628,7 @@
   <script src="js/core/progress.js?v=20261030j"></script>
   <script src="js/core/audio.js?v=20261030j"></script>
   <script src="js/core/components.js?v=20261030j"></script>
+  <script src="js/core/avatar.js?v=20261030j"></script>
   <script src="js/core/gameBase.js?v=20261030j"></script>
   <script src="js/games/detetivesSons.js?v=20261030j"></script>
   <script src="js/games/gatoMebolo.js?v=20261030j"></script>
