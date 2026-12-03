@@ -150,10 +150,12 @@ class DetetivesDosSonsGame {
     this.isAnswering = false;
     this.firstAttempt = true;
     this.correctPositions = this.createBalancedPositions(); // Distribui as respostas corretas entre as quatro posições
-    this.renderRound();
+       this.renderRound({ speakWord: false });
 
     if (window.ppAudio) {
-      window.ppAudio.speak("Bem-vindo ao jogo Detetives dos Sons! Ouça, observe com a lupa e encontre a palavra certa!");
+      window.ppAudio.speak("Bem-vindo ao jogo Detetives dos Sons! Olhe a figura, ouça o nome dela e toque na palavra que está escrita certinha!");
+      // espera a instrução terminar antes de falar a palavra
+      this.later(() => this.speakCurrentWord(), 10000);
     }
   }
   
@@ -198,7 +200,7 @@ class DetetivesDosSonsGame {
   }
 
   // Renderiza a rodada atual
-  renderRound() {
+   renderRound({ speakWord = true } = {}) {
     const round = this.getCurrentRound();
     if (!round) {
       this.showResults();
@@ -290,11 +292,13 @@ class DetetivesDosSonsGame {
     this.isAnswering = false;
 
     // Pronúncia da palavra após pequeno intervalo para o jogador associar com a imagem
-    this.later(() => {
-      this.speakCurrentWord();
-    }, 400);
+       // Pronúncia da palavra após pequeno intervalo para o jogador associar com a imagem
+    if (speakWord) {
+      this.later(() => {
+        this.speakCurrentWord();
+      }, 400);
+    }
   }
-
   // Processa a alternativa escolhida pelo jogador
   handleOptionClick(btn, selectedWord) {
     if (this.isAnswering) return;
