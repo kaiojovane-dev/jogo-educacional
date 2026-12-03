@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ratoFur" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#dbe4ee"/>
+      <stop offset="100%" stop-color="#9fb0c4"/>
+    </linearGradient>
+    <filter id="ratoShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#0f3d79" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+  <ellipse cx="100" cy="182" rx="64" ry="9" fill="#0f3d79" opacity="0.12"/>
+  <g filter="url(#ratoShadow)">
+    <path d="M136 164 C176 168 190 140 176 116 C172 108 180 100 186 104" stroke="#f9a8c0" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <ellipse cx="100" cy="140" rx="40" ry="38" fill="url(#ratoFur)" stroke="#6f819a" stroke-width="2"/>
+    <ellipse cx="100" cy="148" rx="23" ry="24" fill="#f4f7fb"/>
+    <ellipse cx="80" cy="174" rx="15" ry="7" fill="#f9a8c0" stroke="#6f819a" stroke-width="2"/>
+    <ellipse cx="120" cy="174" rx="15" ry="7" fill="#f9a8c0" stroke="#6f819a" stroke-width="2"/>
+    <circle cx="60" cy="64" r="23" fill="url(#ratoFur)" stroke="#6f819a" stroke-width="2"/>
+    <circle cx="60" cy="64" r="14" fill="#fda4af"/>
+    <circle cx="140" cy="64" r="23" fill="url(#ratoFur)" stroke="#6f819a" stroke-width="2"/>
+    <circle cx="140" cy="64" r="14" fill="#fda4af"/>
+    <ellipse cx="100" cy="92" rx="42" ry="37" fill="url(#ratoFur)" stroke="#6f819a" stroke-width="2"/>
+    <ellipse cx="100" cy="106" rx="19" ry="14" fill="#f4f7fb"/>
+    <circle cx="83" cy="86" r="5.5" fill="#1e293b"/>
+    <circle cx="117" cy="86" r="5.5" fill="#1e293b"/>
+    <circle cx="84.8" cy="84.2" r="1.8" fill="#ffffff"/>
+    <circle cx="118.8" cy="84.2" r="1.8" fill="#ffffff"/>
+    <ellipse cx="100" cy="98" rx="6.5" ry="5" fill="#f472b6"/>
+    <path d="M100 103 V108 M100 108 Q93 114 87 109 M100 108 Q107 114 113 109" stroke="#6f819a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <rect x="96" y="109" width="8" height="7" rx="2" fill="#ffffff" stroke="#9fb0c4" stroke-width="1.5"/>
+    <path d="M82 102 L50 96 M82 107 L50 110 M118 102 L150 96 M118 107 L150 110" stroke="#6f819a" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="88" cy="130" rx="7" ry="5" fill="#f9a8c0"/>
+    <ellipse cx="112" cy="130" rx="7" ry="5" fill="#f9a8c0"/>
+  </g>
+</svg>

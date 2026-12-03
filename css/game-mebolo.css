@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PATATI PATATÁ — JOGO: O GATO MEBOLO
+   PATATI PATATÁ — JOGO: O GATO Tom
    Arquivo: css/game-mebolo.css
    Gatinho com balão de diálogo, cartões de palavras e tesourinha.
    ========================================================================== */
@@ -255,3 +255,8 @@
   .pp-mb-gap { width: 0.9375rem; }
   .pp-mb-gap.is-cut { width: 1.3125rem; }
 }
+
+/* Balão só com o botão de ouvir (atividade "Encontre as palavras grudadas") */
+.pp-mb-balloon--solo { align-items: center; justify-content: center; }
+.pp-mb-balloon--solo .pp-btn-listen-again { font-size: 1.2rem; padding: 0.85rem 2.2rem; }
+.pp-mb-balloon--solo .pp-btn-listen-again svg { width: 1.9rem; height: 1.9rem; }

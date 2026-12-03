@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="queijoFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffe27a"/>
+      <stop offset="100%" stop-color="#f5a623"/>
+    </linearGradient>
+    <linearGradient id="queijoTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff2a8"/>
+      <stop offset="100%" stop-color="#ffd84d"/>
+    </linearGradient>
+    <filter id="queijoShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#7a4a00" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <ellipse cx="100" cy="170" rx="84" ry="9" fill="#0f3d79" opacity="0.12"/>
+  <g filter="url(#queijoShadow)">
+    <path d="M16 112 L150 52 Q160 48 168 56 L184 92 L184 142 Q184 152 174 152 L26 152 Q16 152 16 142 Z" fill="url(#queijoFront)" stroke="#c77700" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M16 112 L150 52 Q160 48 168 56 L184 92 L40 128 Q22 132 16 122 Z" fill="url(#queijoTop)" stroke="#c77700" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M40 128 L184 92" stroke="#e0a21a" stroke-width="2" opacity="0.7"/>
+    <ellipse cx="66" cy="140" rx="12" ry="8" fill="#e69a1c" stroke="#c77700" stroke-width="1.5"/>
+    <ellipse cx="110" cy="132" rx="9" ry="7" fill="#e69a1c" stroke="#c77700" stroke-width="1.5"/>
+    <ellipse cx="150" cy="130" rx="14" ry="10" fill="#e69a1c" stroke="#c77700" stroke-width="1.5"/>
+    <ellipse cx="100" cy="115" rx="6" ry="4.5" fill="#e0a21a" opacity="0.8"/>
+    <ellipse cx="42" cy="124" rx="5" ry="3.5" fill="#e69a1c" opacity="0.9"/>
+    <ellipse cx="168" cy="108" rx="6" ry="5" fill="#e69a1c" stroke="#c77700" stroke-width="1.2"/>
+    <path d="M30 118 Q60 106 92 92" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+  </g>
+</svg>

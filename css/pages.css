@@ -495,6 +495,59 @@
   .pp-about-hero__art img { max-width: 8.125rem; }
 }
 
+/* Dificuldades do aluno (área do professor) */
+.pp-cq-diff-intro { margin: 0 0 0.9rem; font-weight: 700; color: #5a759c; }
+.pp-cq-diff { display: flex; flex-direction: column; gap: 0.7rem; }
+.pp-cq-diff-empty { margin: 0; padding: 0.9rem; text-align: center; font-weight: 700; color: #5a759c; background: #f1f7ff; border-radius: var(--pp-radius-md); }
+
+.pp-cq-diff-topic {
+  background: #ffffff;
+  border: 0.1875rem solid #dbeafe;
+  border-radius: var(--pp-radius-md);
+  box-shadow: 0 0.25rem 0 #eaf2ff;
+  overflow: hidden;
+}
+
+.pp-cq-diff-topic__head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+.pp-cq-diff-topic__head::-webkit-details-marker { display: none; }
+
+.pp-cq-diff-topic__head::before { 
+  content: '▸'; 
+  color: #087FC5; 
+  font-size: 2.5rem; 
+  transition: transform var(--pp-transition-fast); 
+}
+
+.pp-cq-diff-topic[open] .pp-cq-diff-topic__head::before { transform: rotate(90deg); }
+.pp-cq-diff-topic__head:focus-visible { outline: 0.25rem solid #FFD43B; outline-offset: -0.25rem; }
+
+.pp-cq-diff-topic__name { flex: 0 1 12rem; font-family: var(--pp-font-display); font-size: 1.1rem; color: #0f3d79; }
+
+.pp-cq-diff-topic__bar { flex: 1; height: 0.7rem; border-radius: var(--pp-radius-pill); background: #e6edf7; overflow: hidden; }
+
+.pp-cq-diff-topic__bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff9838, #f05b9b); }
+.pp-cq-diff-topic__count { font-weight: 800; color: #b4235a; white-space: nowrap; }
+
+.pp-cq-diff-items { list-style: none; margin: 0; padding: 0 0.9rem 0.8rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.pp-cq-diff-item { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.45rem 0.7rem; border-radius: 0.75rem; background: #f6faff; }
+.pp-cq-diff-item__word { color: #0f3d79; }
+.pp-cq-diff-item__meta { flex: 1; font-size: 0.9rem; font-weight: 700; color: #5a759c; }
+.pp-cq-diff-item__times { font-weight: 800; color: #b4235a; }
+
+@media (max-width: 640px) {
+  .pp-cq-diff-topic__head { flex-wrap: wrap; }
+  .pp-cq-diff-topic__name { flex-basis: calc(100% - 6rem); }
+  .pp-cq-diff-topic__bar { order: 3; flex-basis: 100%; }
+  .pp-cq-diff-item { flex-wrap: wrap; }
+}
+
 @media (max-width: 640px) {
   .pp-page-title { font-size: 1.8rem; }
   .pp-section-title { font-size: 1.35rem; }

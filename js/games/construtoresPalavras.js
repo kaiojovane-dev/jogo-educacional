@@ -89,8 +89,9 @@
       const patati = ppEl('img', 'pp-cw-helper__img');
       patati.src = ppAsset('assets/images/personagens/patati_avatar_helper.png');
       patati.alt = 'Patati, o ajudante da oficina';
-      const tip = ppEl('p', 'pp-cw-helper__tip', `Esta palavra tem ${letters.length} letras. Vamos construir?`);
+      const tip = ppEl('p', 'pp-cw-helper__tip');
       helper.append(patati, tip);
+      helper.hidden = true; // o Patati só aparece quando a criança termina a palavra
 
       const board = ppEl('div', 'pp-cw-board');
       board.setAttribute('aria-label', 'Painel de montagem');
@@ -99,16 +100,26 @@
       const help = ppEl('p', 'pp-cw-help');
 
       const actions = ppEl('div', 'pp-gs-actions');
-      const clear = ppEl('button', 'pp-btn pp-btn--soft');
-      clear.type = 'button';
-      clear.innerHTML = `${PP_ICONS.erase}<span>Limpar</span>`;
-      clear.addEventListener('click', () => {
-        slots.fill(null);
+    const clear = ppEl('button', 'pp-btn pp-btn--soft');
+    clear.type = 'button';
+    clear.innerHTML = `${PP_ICONS.erase}<span>Limpar</span>`;
+    clear.addEventListener('click', () => {
+      let lastIdx = -1;
+      for (let i = slots.length - 1; i >= 0; i--) {
+        if (slots[i] !== null) {
+          lastIdx = i;
+          break;
+        }
+      }
+
+      if (lastIdx !== -1) {
+        slots[lastIdx] = null;
         selected = -1;
         rightPositions = new Set();
         this.clearErrorFeedback();
         draw();
-      });
+      }
+    });
       const confirm = ppEl('button', 'pp-btn pp-btn--green-confirm');
       confirm.type = 'button';
       confirm.innerHTML = `${PP_ICONS.check}<span>Confirmar</span>`;
@@ -191,14 +202,17 @@
         } else if (!ok && slots.some((t) => t && activity.extras.length && !letters.includes(t.ch))) {
           error = 'Tem uma letra que não faz parte desta palavra. Procure a intrusa!';
         }
-        const syllableHint = `Dica: ${activity.syllables.join(' - ')}`;
+        let topic = 'Letras da palavra';
+        if (!ok && sorted(built) === sorted(activity.word)) topic = 'Ordem das letras';
+        else if (!ok && slots.some((t) => t && activity.extras.length && !letters.includes(t.ch))) topic = 'Letra a mais';
         if (!ok) {
           rightPositions = new Set(slots.map((t, i) => (t && t.ch === letters[i] ? i : -1)).filter((i) => i >= 0));
-          tip.textContent = `${syllableHint}. As letras verdes já estão no lugar certo!`;
           selected = -1;
           draw();
         }
         this.submit(ok, {
+          topic,
+          chosen: built,
           success: `Parabéns, construtor! Você montou ${activity.word}!`,
           successSpeech: `Parabéns! Você montou ${activity.word.toLowerCase()}!`,
           error,
@@ -208,6 +222,7 @@
         if (ok) {
           board.classList.add('is-done');
           tip.textContent = `${activity.syllables.join(' - ')} — muito bem!`;
+          helper.hidden = false;
         }
       };
 
@@ -221,6 +236,8 @@
         rightPositions = new Set(letters.map((_, i) => i));
         draw();
         board.classList.add('is-revealed');
+        tip.textContent = `${activity.syllables.join(' - ')}`;
+        helper.hidden = false;
       };
 
       const workbench = ppEl('div', 'pp-cw-table');

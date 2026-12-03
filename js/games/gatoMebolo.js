@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PATATI PATATÁ — JOGO: O GATO MEBOLO
+   PATATI PATATÁ — JOGO: O GATO TOM
    Arquivo: js/games/gatoMebolo.js
    Consciência lexical: organizar frases, separar palavras aglutinadas
    e identificar palavras grudadas (10 atividades progressivas).
@@ -8,22 +8,25 @@
 (function () {
   const TEXT = {
     ordenar: {
-      prompt: 'Monte a frase do Mebolo!',
-      hint: 'Ouça a frase e toque nas palavras na ordem certa.',
+      prompt: 'Monte a frase do gato Tom!',
+      hint: '',
       instruction: 'Ouça a frase e toque nas palavras na ordem certa.',
-      balloon: 'Miau! Ouça a minha frase e me ajude a organizar as palavras.'
+      topic: 'Ordem das palavras na frase',
+      balloon: ''
     },
     separar: {
       prompt: 'Separe as palavras!',
-      hint: 'As palavras ficaram grudadas. Toque nos espaços entre as letras para separar.',
+      hint: '',
       instruction: 'As palavras ficaram grudadas! Toque entre as letras para separar cada palavra.',
-      balloon: 'Miau! Minhas palavras grudaram. Você me ajuda a separar?'
+      topic: 'Separar palavras',
+      balloon: ''
     },
     encontrar: {
       prompt: 'Encontre as palavras grudadas!',
-      hint: 'Duas palavras ficaram juntas. Toque no bloco errado.',
+      hint: '',
       instruction: 'Leia a frase e toque no bloco em que duas palavras ficaram grudadas.',
-      balloon: 'Miau! Tem duas palavras grudadas nesta frase. Você encontra?'
+      topic: 'Palavras grudadas',
+      balloon: ''
     }
   };
 
@@ -32,10 +35,10 @@
     { type: 'ordenar', words: ['O', 'gato', 'bebe', 'leite.'] },
     { type: 'ordenar', words: ['A', 'bola', 'é', 'azul.'] },
     { type: 'separar', words: ['O', 'gato', 'bebe.'] },
-    { type: 'ordenar', words: ['Mebolo', 'gosta', 'de', 'peixe.'] },
+    { type: 'ordenar', words: ['Tom', 'gosta', 'de', 'peixe.'] },
     { type: 'separar', words: ['Eu', 'amo', 'ler.'] },
     { type: 'encontrar', words: ['A', 'menina', 'comeuo', 'bolo.'], wrongIndex: 2, fix: ['comeu', 'o'] },
-    { type: 'separar', words: ['O', 'Mebolo', 'é', 'um', 'gatinho.'] },
+    { type: 'separar', words: ['O', 'Tom', 'é', 'um', 'gatinho.'] },
     { type: 'encontrar', words: ['Vamos', 'brincarno', 'parque.'], wrongIndex: 1, fix: ['brincar', 'no'] },
     { type: 'ordenar', words: ['O', 'gatinho', 'dorme', 'na', 'caixa', 'amarela.'] },
     { type: 'separar', words: ['O', 'gatinho', 'brinca', 'com', 'a', 'bola', 'vermelha.'] }
@@ -53,14 +56,14 @@
       super({
         id: 'mebolo',
         view: 'game-mebolo',
-        theme: 'mebolo',
-        title: 'O Gato Mebolo',
+        theme: 'Tom',
+        title: 'O Gato Tom',
         icon: '🐱',
         subtitle: 'Separe e organize as palavras!',
-        instruction: 'Ajude o Mebolo a separar e organizar as palavras!',
-        intro: 'Oi! Eu sou o gato Mebolo! Vamos separar e organizar palavras juntos?',
+        instruction: 'Ajude o Tom a separar e organizar as palavras!',
+        intro: 'Oi! Eu sou o gato Tom! Vamos separar e organizar palavras juntos?',
         heroImage: 'assets/images/jogos/illust_jogo2.png',
-        heroAlt: 'O Gato Mebolo',
+        heroAlt: 'O Gato Tom',
         resultTitle: 'Miau! Você conseguiu!',
         activities: ACTIVITIES
       });
@@ -98,7 +101,9 @@
       });
 
       const balloon = ppEl('div', 'pp-mb-balloon');
-      balloon.appendChild(ppEl('p', 'pp-mb-balloon__text', activity.balloon));
+      // Sem texto no balão: fica só o botão de ouvir, grande e centralizado
+      if (activity.balloon) balloon.appendChild(ppEl('p', 'pp-mb-balloon__text', activity.balloon));
+      else balloon.classList.add('pp-mb-balloon--solo');
       const listen = ppEl('button', 'pp-btn-listen-again');
       listen.type = 'button';
       listen.innerHTML = `${PP_ICONS.speaker}<span>Ouvir a frase</span>`;
@@ -141,10 +146,12 @@
       const bank = ppEl('div', 'pp-mb-bank');
       bank.setAttribute('aria-label', 'Palavras disponíveis');
       const { actions, confirm } = this.makeActions(
-        () => { placed = []; this.clearFeedbackIfError(); draw(); },
+        // Limpar tira uma palavra por vez (a última colocada)
+        () => { placed.pop(); this.clearFeedbackIfError(); draw(); },
         () => {
           const ok = placed.map((p) => p.text).join(' ') === activity.words.join(' ');
           this.submit(ok, {
+            chosen: placed.map((p) => p.text).join(' '),
             success: `Isso! "${activity.sentence}"`,
             error: 'A ordem ainda não está certa. Ouça a frase de novo!',
             reveal: `A frase certa é: "${activity.sentence}"`
@@ -214,7 +221,15 @@
         () => { cuts.clear(); this.clearFeedbackIfError(); draw(); },
         () => {
           const ok = cuts.size === expected.size && [...expected].every((c) => cuts.has(c));
+          const sortedCuts = [...cuts].sort((a, b) => a - b);
+          let from = 0;
+          const made = [...sortedCuts, letters.length].map((end) => {
+            const word = letters.slice(from, end).join('');
+            from = end;
+            return word;
+          });
           this.submit(ok, {
+            chosen: made.join(' '),
             success: `Muito bem! "${activity.sentence}"`,
             error: 'Quase! Confira onde cada palavra começa e termina.',
             reveal: `As palavras são: "${activity.sentence}"`
@@ -290,6 +305,7 @@
             this.later(() => chip.classList.remove('is-wrong'), 600);
           }
           this.submit(ok, {
+            chosen: text,
             success: `Você achou! O certo é "${activity.fix.join(' ')}": ${activity.sentence}`,
             successSpeech: `Você achou! O certo é ${activity.fix.join(' ')}. ${activity.sentence}`,
             error: `"${text}" está escrito certinho. Procure duas palavras juntas!`,

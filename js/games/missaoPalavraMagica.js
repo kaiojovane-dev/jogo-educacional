@@ -59,7 +59,12 @@
       options: ['G', 'GU', 'C', 'QU'], answer: 'GU', rule: 'Antes de E e I, usamos GU para fazer o som de GUE.'
     },
     { type: 'correta', word: 'ESTRELA', options: ['ESTERLA', 'ETRELA', 'ESTRELA'], answer: 'ESTRELA' }
-  ].map((a) => Object.assign({}, TYPES[a.type], a));
+  ].map((a) => Object.assign({}, TYPES[a.type], {
+    // Assunto mostrado na área do professor (mesmos nomes dos outros jogos)
+    topic: a.type === 'ortografia'
+      ? { R: 'R / RR', RR: 'R / RR', G: 'G / GU', GU: 'G / GU', C: 'C / QU', QU: 'C / QU' }[a.answer]
+      : { som: 'Sons parecidos', segmentar: 'Palavras grudadas', montar: 'Ordem das sílabas', correta: 'Escrita correta' }[a.type]
+  }, a));
 
   class MissaoPalavraMagicaGame extends PPGameBase {
     constructor() {
@@ -158,7 +163,7 @@
           btn.classList.add(ok ? 'is-correct' : 'is-wrong');
           if (!ok) btn.disabled = true;
           if (onPick) onPick(opt, ok);
-          this.submit(ok, messages(opt));
+          this.submit(ok, Object.assign({ chosen: opt }, messages(opt)));
         });
         grid.appendChild(btn);
       });
@@ -239,13 +244,15 @@
       const clear = ppEl('button', 'pp-btn pp-btn--soft');
       clear.type = 'button';
       clear.innerHTML = `${PP_ICONS.erase}<span>Limpar</span>`;
-      clear.addEventListener('click', () => { placed = []; draw(); });
+      // Limpar tira uma sílaba por vez (a última colocada)
+      clear.addEventListener('click', () => { placed.pop(); draw(); });
       const confirm = ppEl('button', 'pp-btn pp-btn--green-confirm');
       confirm.type = 'button';
       confirm.innerHTML = `${PP_ICONS.check}<span>Confirmar</span>`;
       confirm.addEventListener('click', () => {
         const built = placed.map((p) => p.text).join('');
         this.submit(built === activity.word, {
+          chosen: built,
           success: `Encantador! ${activity.syllables.join('-')}: ${activity.word}!`,
           successSpeech: `Encantador! ${activity.word.toLowerCase()}!`,
           error: 'As sílabas não estão na ordem certa. Ouça a palavra de novo!',

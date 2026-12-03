@@ -285,6 +285,7 @@ class PPGameBase {
   submit(isCorrect, messages = {}) {
     if (this.locked) return;
     const activity = this.currentActivity();
+    if (!isCorrect) window.ppProgress.recordMistake(this.cfg.id, this.mistakeInfo(activity, messages));
     window.ppProgress.recordAttempt(isCorrect);
 
     if (isCorrect) {
@@ -318,6 +319,15 @@ class PPGameBase {
       this.later(() => window.ppAudio.speak(messages.errorSpeech || messages.error || 'Tente mais uma vez!'), 250);
     }
     return false;
+  }
+
+  // Dados do erro para a área do professor (os jogos podem passar topic e chosen em messages)
+  mistakeInfo(activity, messages = {}) {
+    return {
+      topic: messages.topic || activity.topic || 'Geral',
+      item: activity.word || activity.sentence || '',
+      chosen: messages.chosen || ''
+    };
   }
 
   lockActivity(firstTryCorrect) {
