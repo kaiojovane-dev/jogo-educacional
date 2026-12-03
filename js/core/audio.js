@@ -352,6 +352,7 @@ class PPAudioSystem {
       await audio.play();
     } catch (e) {
       if (e.name === 'AbortError' || token !== this.voiceToken) return;
+      console.warn('Yasmin falhou:', e);
       this.speakBrowser(text, onEnd, options);
     }
   }
