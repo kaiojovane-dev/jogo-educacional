@@ -32,12 +32,6 @@
         const view = document.getElementById('view-conquistas');
         if (view && view.style.display !== 'none') this.render();
       });
-      document.getElementById('cq-diff-clear')?.addEventListener('click', () => {
-        if (window.confirm('Apagar todo o histórico de erros do aluno?')) {
-          window.ppProgress.clearMistakes();
-          this.render();
-        }
-      });
     }
 
     render() {
@@ -97,8 +91,6 @@
       const { total, topics } = window.ppProgress.getMistakes();
       const plural = (n) => (n === 1 ? '1 erro' : `${n} erros`);
       this.setText('cq-diff-count', plural(total));
-      const clear = document.getElementById('cq-diff-clear');
-      if (clear) clear.hidden = total === 0;
       list.innerHTML = '';
 
       if (!topics.length) {

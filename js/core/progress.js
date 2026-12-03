@@ -239,6 +239,28 @@
       this.state.mistakes = {};
       this.persist();
     }
+
+    // Existe algum progresso, erro, pontuação ou conquista guardado de uma utilização anterior?
+    hasData() {
+      const s = this.state;
+      return s.activitiesAnswered > 0 || s.correctAnswers > 0 || s.bestStreak > 0
+        || Object.keys(s.games).length > 0
+        || Object.keys(s.mistakes).length > 0
+        || Object.keys(s.achievements).length > 0;
+    }
+
+    // Começa uma nova aventura: apaga só os dados do aluno (progresso, erros, pontuações,
+    // recordes e conquistas). O avatar (pp_avatar) e as preferências de som ficam guardados
+    // em outras chaves do localStorage e não são tocados.
+    resetAll() {
+      this.state = emptyState();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem('pp_detetives_score');
+        localStorage.removeItem('pp_detetives_stars');
+      } catch (e) { /* armazenamento indisponível */ }
+      window.dispatchEvent(new CustomEvent('pp:progress', { detail: this.getSummary() }));
+    }
     
     // Uma atividade concluída (acertada ou com resposta revelada)
     recordActivity(firstTryCorrect) {
