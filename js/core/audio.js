@@ -25,6 +25,13 @@ class PPAudioSystem {
     this.muted = false;
 
     this.volume = 0.8;
+    // Voz Yasmin (ElevenLabs) via função da Vercel
+    this.useYasmin = true;
+    this.voiceEndpoint = '/api/tts'; // ajustar se sua função tiver outro nome
+    this.voiceCache = new Map();
+    this.voiceAudio = null;
+    this.voiceController = null;
+    this.voiceToken = 0;
 
     // Cache de efeitos sonoros locais
     this.audioCache = {
@@ -289,13 +296,68 @@ class PPAudioSystem {
     });
   }
 
-  // Interrompe qualquer fala em andamento
+    // Interrompe qualquer fala em andamento
   stopSpeech() {
+    this.voiceToken++;
+    if (this.voiceController) {
+      this.voiceController.abort();
+      this.voiceController = null;
+    }
+    if (this.voiceAudio) {
+      this.voiceAudio.pause();
+      this.voiceAudio = null;
+    }
     if (this.synth) this.synth.cancel();
+  }
+  // 6. Narração: tenta a voz Yasmin e, se falhar, usa a voz do navegador
+  speak(text, onEnd = null, options = {}) {
+    if (!text || !this.canPlay()) {
+      if (onEnd) onEnd();
+      return;
+    }
+    if (!this.useYasmin) {
+      this.speakBrowser(text, onEnd, options);
+      return;
+    }
+    this.stopSpeech();
+    this.speakYasmin(String(text), onEnd, options, this.voiceToken);
+  }
+
+  async speakYasmin(text, onEnd, options, token) {
+    try {
+      let url = this.voiceCache.get(text);
+      if (!url) {
+        this.voiceController = new AbortController();
+        const res = await fetch(this.voiceEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+          signal: this.voiceController.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        url = URL.createObjectURL(blob);
+        this.voiceCache.set(text, url);
+      }
+      if (token !== this.voiceToken) return; // outra fala começou nesse meio tempo
+
+      const audio = new Audio(url);
+      audio.volume = this.volume;
+      this.voiceAudio = audio;
+      audio.onended = () => {
+        if (token !== this.voiceToken) return;
+        this.voiceAudio = null;
+        if (onEnd) onEnd();
+      };
+      await audio.play();
+    } catch (e) {
+      if (e.name === 'AbortError' || token !== this.voiceToken) return;
+      this.speakBrowser(text, onEnd, options);
+    }
   }
 
   // 6. Narração em português brasileiro (cancela a fala anterior)
-  speak(text, onEnd = null, options = {}) {
+  speakBrowser(text, onEnd = null, options = {}) {
     if (!text || !this.canPlay() || !this.synth) {
       if (onEnd) onEnd();
       return;
