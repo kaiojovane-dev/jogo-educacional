@@ -59,9 +59,37 @@ body {
   background-image: image-set(url('../assets/images/fundos/jogos.webp') type('image/webp'), url('../assets/images/fundos/jogos.jpg') type('image/jpeg'));
 }
 
-body[data-page="jogos"] .pp-scenery { background-image: url('../assets/images/fundos/jogos.jpg'); background-image: image-set(url('../assets/images/fundos/jogos.webp') type('image/webp'), url('../assets/images/fundos/jogos.jpg') type('image/jpeg')); background-color: #8fd8fb; }
-body[data-page="conquistas"] .pp-scenery { background-image: url('../assets/images/fundos/conquistas.jpg'); background-image: image-set(url('../assets/images/fundos/conquistas.webp') type('image/webp'), url('../assets/images/fundos/conquistas.jpg') type('image/jpeg')); background-color: #ffe9b0; }
-body[data-page="sobre"] .pp-scenery { background-image: url('../assets/images/fundos/sobre.jpg'); background-image: image-set(url('../assets/images/fundos/sobre.webp') type('image/webp'), url('../assets/images/fundos/sobre.jpg') type('image/jpeg')); background-color: #a6e0fc; }
+body[data-page="jogos"] .pp-scenery {
+    background-image: url('../assets/images/fundos/jogos.jpg');
+    background-color: #8fd8fb;
+}
+body[data-page="jogos"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+body[data-page="conquistas"] .pp-scenery {
+    background-image: url('../assets/images/fundos/conquistas.jpg');
+    background-color: #ffe9b0;
+}
+body[data-page="conquistas"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+body[data-page="sobre"] .pp-scenery { background-image: url('../assets/images/fundos/sobre.jpg'); background-color: #a6e0fc; }
+body[data-page="sobre"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+
 body[data-page="game-detetives"] .pp-scenery { background-image: url('../assets/images/fundos/detetives.jpg'); background-image: image-set(url('../assets/images/fundos/detetives.webp') type('image/webp'), url('../assets/images/fundos/detetives.jpg') type('image/jpeg')); background-color: #9fdcfb; }
 body[data-page="game-mebolo"] .pp-scenery { background-image: url('../assets/images/fundos/mebolo.jpg'); background-image: image-set(url('../assets/images/fundos/mebolo.webp') type('image/webp'), url('../assets/images/fundos/mebolo.jpg') type('image/jpeg')); background-color: #c8f3dc; }
 body[data-page="game-construtores"] .pp-scenery { background-image: url('../assets/images/fundos/construtores.jpg'); background-image: image-set(url('../assets/images/fundos/construtores.webp') type('image/webp'), url('../assets/images/fundos/construtores.jpg') type('image/jpeg')); background-color: #ffe1b8; }

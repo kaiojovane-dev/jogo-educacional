@@ -48,7 +48,7 @@
     }
 
     build() {
-      const mascot = window.ppAsset ? window.ppAsset('assets/images/personagens/patati_avatar_helper.png') : 'assets/images/personagens/patati_avatar_helper.png';
+      const mascot = 'assets/images/avatar/avatar_gato_tom.svg';
       const overlay = document.createElement('div');
       overlay.className = 'pp-gate-overlay';
       overlay.id = 'resume-modal';
@@ -75,7 +75,7 @@
 
       if (step === 'ask') {
         const s = window.ppProgress.getSummary();
-        q('#resume-title').textContent = 'Encontramos dados de uma aventura anterior neste notebook!';
+        q('#resume-title').textContent = 'Encontramos dados de uma aventura anterior neste dispositivo!';
         q('#resume-text').textContent = 'O que você deseja fazer?';
         q('#resume-summary').textContent = `⭐ ${s.totalStars} de ${s.maxStars} estrelas guardadas`;
         q('#resume-summary').hidden = false;
@@ -86,7 +86,7 @@
         actions.firstElementChild.focus();
       } else {
         q('#resume-title').textContent = 'Tem certeza?';
-        q('#resume-text').textContent = 'Todo o progresso, os erros, as pontuações e as conquistas salvos neste notebook serão apagados. Essa ação não poderá ser desfeita.';
+        q('#resume-text').textContent = 'Todo o progresso, os erros, as pontuações e as conquistas salvos neste dispositivo serão apagados. Essa ação não poderá ser desfeita.';
         q('#resume-summary').hidden = true;
         // "Cancelar" vem primeiro e recebe o foco: o caminho seguro é o padrão
         actions.append(

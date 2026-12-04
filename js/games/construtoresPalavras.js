@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PATATI PATATÁ — JOGO: CONSTRUTORES DE PALAVRAS
+   JOGO: CONSTRUTORES DE PALAVRAS
    Arquivo: js/games/construtoresPalavras.js
    Oficina de montagem: observar a imagem, ouvir a palavra e montar
    o nome com blocos de letras (omissões, inversões, ordem de fonemas
@@ -84,14 +84,14 @@
       listen.addEventListener('click', () => this.speakWord());
       easel.append(figure, listen);
 
-      // Patati ajudante com balão de dica
+      // Mebolo ajudante com balão de dica
       const helper = ppEl('div', 'pp-cw-helper');
-      const patati = ppEl('img', 'pp-cw-helper__img');
-      patati.src = ppAsset('assets/images/personagens/patati_avatar_helper.png');
-      patati.alt = 'Patati, o ajudante da oficina';
+      const mebolo = ppEl('img', 'pp-cw-helper__img');
+      mebolo.src = ppAsset('assets/images/avatar/avatar_gato_tom.svg');
+      mebolo.alt = 'Mebolo, o ajudante da oficina';
       const tip = ppEl('p', 'pp-cw-helper__tip');
-      helper.append(patati, tip);
-      helper.hidden = true; // o Patati só aparece quando a criança termina a palavra
+      helper.append(mebolo, tip);
+      helper.hidden = true; // o Mebolo só aparece quando a criança termina a palavra
 
       const board = ppEl('div', 'pp-cw-board');
       board.setAttribute('aria-label', 'Painel de montagem');

@@ -104,7 +104,7 @@ class PPComponents {
       <div class="pp-modal" role="dialog" aria-modal="true">
         <div class="pp-modal__confetti-box" id="pp-modal-confetti"></div>
         <div class="pp-character-badge" style="width: 5rem; height: 5rem; margin: -4.0625rem auto 0.75rem; border: 0.25rem solid #fff;">
-          <img src="${ppAsset('assets/images/personagens/patati_avatar_helper.png')}" alt="Patati" />
+          <img src="${ppAsset('assets/images/personagens/mebolo.svg')}" alt="Mebolo" />
         </div>
         <h2 class="pp-modal__title">${title}</h2>
         <p class="pp-modal__subtitle">${subtitle}</p>
