@@ -44,35 +44,39 @@
     <header class="pp-header">
       <div class="pp-header__container">
         
-        <!-- Logo Oficial Patati Patatá em Tipografia 3D Colorida -->
-        <a href="#inicio" class="pp-brand-logo" id="pp-nav-logo" title="Patati Patatá - Voltar ao Início" aria-label="Patati Patatá - Início">
-          <div class="pp-brand-badge">
-            <div class="pp-brand-row pp-brand-row--top">
-              <span class="pp-brand-char c-red">P</span>
-              <span class="pp-brand-char c-cyan">a</span>
-              <span class="pp-brand-char c-coral">t</span>
-              <span class="pp-brand-char c-yellow">a</span>
-              <span class="pp-brand-char c-green">t</span>
-              <span class="pp-brand-char c-blue pp-has-hat">
-                i
-                <svg class="pp-mini-hat" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true">
-                  <ellipse cx="12" cy="13" rx="10" ry="3" fill="#0284c7"/>
-                  <path d="M5 12 C5 5, 8 2.5, 12 2.5 C16 2.5, 19 5, 19 12 Z" fill="#0084f7"/>
-                  <path d="M5 11 Q12 13, 19 11" stroke="#38bdf8" stroke-width="1.5" fill="none"/>
-                  <circle cx="12" cy="7" r="1.5" fill="#ffea55"/>
-                </svg>
-              </span>
+        <!-- Logo Aprender Brincando em tipografia 3D Colorido -->
+        <a href="#inicio" class="pp-brand-logo" id="pp-nav-logo"
+          title="Aprender Brincando - Voltar ao Início"
+          aria-label="Aprender Brincando - Início">
+
+            <div class="pp-brand-badge">
+
+                <div class="pp-brand-row pp-brand-row--top">
+                    <span class="pp-brand-char c-red">A</span>
+                    <span class="pp-brand-char c-cyan">p</span>
+                    <span class="pp-brand-char c-coral">r</span>
+                    <span class="pp-brand-char c-yellow">e</span>
+                    <span class="pp-brand-char c-green">n</span>
+                    <span class="pp-brand-char c-blue">d</span>
+                    <span class="pp-brand-char c-pink">e</span>
+                    <span class="pp-brand-char c-orange">r</span>
+                </div>
+
+                <div class="pp-brand-row pp-brand-row--bottom">
+                    <span class="pp-brand-char c-orange">B</span>
+                    <span class="pp-brand-char c-lime">r</span>
+                    <span class="pp-brand-char c-blue">i</span>
+                    <span class="pp-brand-char c-amber">n</span>
+                    <span class="pp-brand-char c-sky">c</span>
+                    <span class="pp-brand-char c-pink">a</span>
+                    <span class="pp-brand-char c-red">n</span>
+                    <span class="pp-brand-char c-cyan">d</span>
+                    <span class="pp-brand-char c-yellow">o</span>
+                </div>
+
             </div>
-            <div class="pp-brand-row pp-brand-row--bottom">
-              <span class="pp-brand-char c-orange">p</span>
-              <span class="pp-brand-char c-lime">a</span>
-              <span class="pp-brand-char c-blue">t</span>
-              <span class="pp-brand-char c-amber">a</span>
-              <span class="pp-brand-char c-sky">t</span>
-              <span class="pp-brand-char c-pink">á</span>
-            </div>
-          </div>
         </a>
+
 
         <!-- Navegação Horizontal com Design Arredondado Infantil -->
         <nav aria-label="Navegação Principal">
@@ -139,7 +143,7 @@
           <div class="pp-user-chip" id="user-profile-chip-global" title="Seu perfil de amiguinho!">
             <div class="pp-user-chip__avatar-wrap">
               <button class="pp-user-chip__avatar" id="btn-avatar-edit" type="button" title="Escolher meu personagem" aria-label="Escolher meu personagem" aria-haspopup="dialog">
-                <img data-pp-avatar src="assets/images/avatar/avatar_patati.svg" alt="Meu personagem">
+                <img data-pp-avatar src="assets/images/avatar/mebolo.svg" alt="Meu personagem">
               </button>
               <span class="pp-user-chip__edit" aria-hidden="true">✎</span>
             </div>
@@ -201,98 +205,73 @@
           <div class="pp-games-grid">
           
           <!-- Card 1: Detetives dos Sons (Ciano) -->
-          <article class="pp-game-card pp-game-card--cyan" data-game-target="1" id="card-game-1">
+          <article class="pp-game-card pp-game-card--cyan" data-game-target="1" id="card-game-1" data-info-dificuldade="P/B, T/D, F/V, CH/X." data-info-habilidade="Discriminação fonêmica e correspondência som-letra.">
             <div class="pp-game-card__illustration">
               <picture><source srcset="assets/images/jogos/illust_jogo1.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo1.png" alt="Detetives dos Sons" loading="lazy" decoding="async"></picture>
             </div>
             <div class="pp-game-card__badge">Detetives dos Sons</div>
-            <div class="pp-game-card__info">
-              <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
-              <span class="pp-game-card__value">P/B, T/D, F/V, CH/X.</span>
-              <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
-              <span class="pp-game-card__value">Discriminação fonêmica e correspondência som-letra.</span>
-            </div>
             <button class="pp-game-card__btn" aria-label="Abrir jogo Detetives dos Sons">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
             </button>
+            <button class="pp-game-card__info-btn" type="button" aria-haspopup="dialog" aria-label="Ver informações do jogo Detetives dos Sons">!</button>
           </article>
 
           <!-- Card 2: O Gato Tom (Verde) -->
-          <article class="pp-game-card pp-game-card--green" data-game-target="2" id="card-game-2">
+          <article class="pp-game-card pp-game-card--green" data-game-target="2" id="card-game-2"data-info-dificuldade="Aglutinação e segmentação." data-info-habilidade="Consciência lexical e segmentação de frases.">
             <div class="pp-game-card__illustration">
               <picture><source srcset="assets/images/jogos/illust_jogo2.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo2.png" alt="O Gato Tom" loading="lazy" decoding="async"></picture>
             </div>
             <div class="pp-game-card__badge">O Gato Tom</div>
-            <div class="pp-game-card__info">
-              <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
-              <span class="pp-game-card__value">Aglutinação e segmentação.</span>
-              <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
-              <span class="pp-game-card__value">Consciência lexical e segmentação de frases.</span>
-            </div>
             <button class="pp-game-card__btn" aria-label="Abrir jogo O Gato Tom">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
             </button>
+            <button class="pp-game-card__info-btn" type="button" aria-haspopup="dialog" aria-label="Ver informações do jogo O Gato Tom">!</button>
           </article>
 
           <!-- Card 3: Construtores de Palavras (Amarelo / Laranja) -->
-          <article class="pp-game-card pp-game-card--yellow" data-game-target="3" id="card-game-3">
+          <article class="pp-game-card pp-game-card--yellow" data-game-target="3" id="card-game-3" data-info-dificuldade="Omissões e inversões." data-info-habilidade="Ordem dos fonemas e sílabas.">
             <div class="pp-game-card__illustration">
               <picture><source srcset="assets/images/jogos/illust_jogo3.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo3.png" alt="Construtores de Palavras" loading="lazy" decoding="async"></picture>
             </div>
             <div class="pp-game-card__badge">Construtores de Palavras</div>
-            <div class="pp-game-card__info">
-              <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
-              <span class="pp-game-card__value">Omissões e inversões.</span>
-              <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
-              <span class="pp-game-card__value">Ordem dos fonemas e sílabas.</span>
-            </div>
             <button class="pp-game-card__btn" aria-label="Abrir jogo Construtores de Palavras">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
             </button>
+            <button class="pp-game-card__info-btn" type="button" aria-haspopup="dialog" aria-label="Ver informações do jogo Construtor de Palavras">!</button>
           </article>
 
           <!-- Card 4: Aventura do R e G (Roxo) -->
-          <article class="pp-game-card pp-game-card--purple" data-game-target="4" id="card-game-4">
+          <article class="pp-game-card pp-game-card--purple" data-game-target="4" id="card-game-4" data-info-dificuldade="Regras contextuais." data-info-habilidade="Ortografia contextual.">
             <div class="pp-game-card__illustration">
               <picture><source srcset="assets/images/jogos/illust_jogo4.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo4.png" alt="Aventura do R e G" loading="lazy" decoding="async"></picture>
             </div>
             <div class="pp-game-card__badge">Aventura do "R" e "G"</div>
-            <div class="pp-game-card__info">
-              <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
-              <span class="pp-game-card__value">Regras contextuais.</span>
-              <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
-              <span class="pp-game-card__value">Ortografia contextual.</span>
-            </div>
             <button class="pp-game-card__btn" aria-label="Abrir jogo Aventura do R e G">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
             </button>
+            <button class="pp-game-card__info-btn" type="button" aria-haspopup="dialog" aria-label="Ver informações do jogo Aventura do 'R' e 'G'">!</button>
           </article>
 
           <!-- Card 5: Missão Palavra Mágica (Rosa) -->
-          <article class="pp-game-card pp-game-card--pink" data-game-target="5" id="card-game-5">
+          <article class="pp-game-card pp-game-card--pink" data-game-target="5" id="card-game-5" data-info-dificuldade="Consciência fonológica." data-info-habilidade="Integração das habilidades anteriores.">
             <div class="pp-game-card__illustration">
               <picture><source srcset="assets/images/jogos/illust_jogo5.webp" type="image/webp"><img src="assets/images/jogos/illust_jogo5.png" alt="Missão Palavra Mágica" loading="lazy" decoding="async"></picture>
             </div>
             <div class="pp-game-card__badge">Missão Palavra Mágica</div>
-            <div class="pp-game-card__info">
-              <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
-              <span class="pp-game-card__value">Consciência fonológica.</span>
-              <span class="pp-game-card__label" style="margin-top: 6px;">Principal Habilidade:</span>
-              <span class="pp-game-card__value">Integração das habilidades anteriores.</span>
-            </div>
             <button class="pp-game-card__btn" aria-label="Abrir jogo Missão Palavra Mágica">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
               </svg>
             </button>
+            <button class="pp-game-card__info-btn" type="button" aria-haspopup="dialog" aria-label="Ver informações do jogo Missão Palavra Mágica">!</button>
           </article>
 
           </div>
@@ -421,7 +400,7 @@
 
           <header class="pp-panel-cloud pp-cq-hero">
             <div class="pp-cq-avatar">
-              <img data-pp-avatar src="assets/images/avatar/avatar_patati.svg" alt="Avatar do jogador">
+              <img data-pp-avatar src="assets/images/avatar/mebolo.svg" alt="Avatar do jogador">
               <img src="assets/images/avatar/estrela_sorridente.svg" alt="" class="pp-cq-avatar__star">
             </div>
             <div class="pp-cq-hero__text">
@@ -492,14 +471,9 @@
             <div class="pp-about-hero__text">
               <h1 class="pp-page-title">Aprender brincando é muito mais divertido!</h1>
               <p>
-                <strong>Patati Patatá — Vamos Aprender Brincando!</strong> é uma plataforma de jogos educativos para crianças em fase de alfabetização.
+                <strong>Aprender Brincando!</strong> é uma plataforma de jogos educativos para crianças em fase de alfabetização.
                 Com personagens amigos, áudio em português e desafios curtos, a criança treina a leitura e a escrita enquanto se diverte.
               </p>
-              <button class="pp-btn pp-btn--yellow-cta" type="button" data-view="jogos">Conhecer os jogos</button>
-            </div>
-            <div class="pp-about-hero__art" aria-hidden="true">
-              <picture><source srcset="assets/images/personagens/patati_home.webp" type="image/webp"><img src="assets/images/personagens/patati_home.png" alt="" loading="lazy" decoding="async"></picture>
-              <picture><source srcset="assets/images/personagens/patata_home.webp" type="image/webp"><img src="assets/images/personagens/patata_home.png" alt="" loading="lazy" decoding="async"></picture>
             </div>
           </header>
 
@@ -529,25 +503,18 @@
             </div>
           </section>
 
-          <section class="pp-panel-cloud pp-about-section" aria-labelledby="sobre-personagens">
-            <h2 class="pp-section-title" id="sobre-personagens">Os personagens</h2>
-            <div class="pp-about-characters">
-              <article class="pp-about-character pp-about-character--blue">
-                <div class="pp-about-character__art"><picture><source srcset="assets/images/personagens/patati_home.webp" type="image/webp"><img src="assets/images/personagens/patati_home.png" alt="Patati" loading="lazy" decoding="async"></picture></div>
-                <h3>Patati</h3>
-                <p>Curioso e animado, vira detetive, ajudante da oficina e explorador para acompanhar a criança nos desafios.</p>
-              </article>
-              <article class="pp-about-character pp-about-character--green">
-                <div class="pp-about-character__art"><picture><source srcset="assets/images/personagens/patata_home.webp" type="image/webp"><img src="assets/images/personagens/patata_home.png" alt="Patatá" loading="lazy" decoding="async"></picture></div>
-                <h3>Patatá</h3>
-                <p>Alegre e brincalhão, é o parceiro inseparável do Patati e recebe a criança na praça da diversão.</p>
-              </article>
-              <article class="pp-about-character pp-about-character--orange">
-                <div class="pp-about-character__art pp-about-character__art--contain"><img src="assets/images/personagens/mebolo.svg" alt="Gato Mebolo"></div>
-                <h3>Gato Tom</h3>
-                <p>Um gatinho divertido que às vezes gruda as palavras e precisa de ajuda para separá-las e organizá-las.</p>
-              </article>
-            </div>
+          <section class="pp-panel-cloud pp-about-section" aria-labelledby="sobre-habilidades">
+            <h2 class="pp-section-title" id="sobre-habilidades">Habilidades trabalhadas</h2>
+            <ul class="pp-about-skills">
+              <li>Discriminação fonêmica (P/B, T/D, F/V, CH/X)</li>
+              <li>Correspondência entre som e letra</li>
+              <li>Segmentação de frases em palavras</li>
+              <li>Identificação de palavras aglutinadas</li>
+              <li>Ordem dos fonemas e das sílabas</li>
+              <li>Atenção a omissões e inversões de letras</li>
+              <li>Regras de R e RR, G e GU, C e QU</li>
+              <li>Reconhecimento da escrita correta</li>
+            </ul>
           </section>
 
           <section class="pp-panel-cloud pp-about-section" aria-labelledby="sobre-jogos">
@@ -600,27 +567,26 @@
               </article>
             </div>
           </section>
-
-          <section class="pp-panel-cloud pp-about-section" aria-labelledby="sobre-habilidades">
-            <h2 class="pp-section-title" id="sobre-habilidades">Habilidades trabalhadas</h2>
-            <ul class="pp-about-skills">
-              <li>Discriminação fonêmica (P/B, T/D, F/V, CH/X)</li>
-              <li>Correspondência entre som e letra</li>
-              <li>Segmentação de frases em palavras</li>
-              <li>Identificação de palavras aglutinadas</li>
-              <li>Ordem dos fonemas e das sílabas</li>
-              <li>Atenção a omissões e inversões de letras</li>
-              <li>Regras de R e RR, G e GU, C e QU</li>
-              <li>Reconhecimento da escrita correta</li>
-            </ul>
-          </section>
-
         </div>
       </section>
 
     </main>
 
   </div>
+
+  <!-- Janela de informações dos jogos (aberta pelo botão "!" dos cartões da tela Jogos) -->
+<div class="pp-avatar-overlay pp-info-overlay" id="game-info-modal" aria-hidden="true">
+  <div class="pp-avatar-modal pp-info-modal" role="dialog" aria-modal="true" aria-labelledby="game-info-title">
+    <button class="pp-avatar-modal__close" id="game-info-close" type="button" aria-label="Fechar">✕</button>
+    <h2 class="pp-info-modal__title" id="game-info-title"></h2>
+    <div class="pp-game-card__info pp-info-modal__panel">
+      <span class="pp-game-card__label">Dificuldade Trabalhada:</span>
+      <span class="pp-game-card__value" id="game-info-dificuldade"></span>
+      <span class="pp-game-card__label">Principal Habilidade:</span>
+      <span class="pp-game-card__value" id="game-info-habilidade"></span>
+    </div>
+  </div>
+</div>
 
   <!-- Scripts JavaScript Puro (ordem: núcleo → jogos → páginas → navegação) -->
   <script src="js/core/assets.js?v=20261030k"></script>

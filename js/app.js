@@ -20,6 +20,7 @@
       this.current = 'inicio';
       this.trackHeaderHeight();
       this.bindNavigation();
+      this.bindGameInfo();
       this.bindDetetives();
       this.bindMusic();
     }
@@ -118,6 +119,60 @@
       // Links internos (ex.: página Sobre e Conquistas)
       document.querySelectorAll('[data-open-game]').forEach((btn) => {
         btn.addEventListener('click', () => this.openGame(btn.getAttribute('data-open-game')));
+      });
+    }
+
+    // Botão "!" dos cartões: abre a janela com Dificuldade Trabalhada e Principal Habilidade.
+    // Os textos ficam nos atributos data-info-* de cada cartão (index.html).
+    bindGameInfo() {
+      const overlay = document.getElementById('game-info-modal');
+      if (!overlay) return;
+      const title = document.getElementById('game-info-title');
+      const dificuldade = document.getElementById('game-info-dificuldade');
+      const habilidade = document.getElementById('game-info-habilidade');
+      const closeBtn = document.getElementById('game-info-close');
+      let opener = null;
+      let colorClass = '';
+
+      const close = () => {
+        if (!overlay.classList.contains('active')) return;
+        overlay.classList.remove('active');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('pp-info-open');
+        if (opener && opener.focus) opener.focus();
+        opener = null;
+      };
+
+      const open = (card, btn) => {
+        opener = btn;
+        title.textContent = card.querySelector('.pp-game-card__badge').textContent;
+        dificuldade.textContent = card.dataset.infoDificuldade;
+        habilidade.textContent = card.dataset.infoHabilidade;
+        // Mesma cor do cartão (as variáveis --pp-card-* vêm da classe de cor)
+        if (colorClass) overlay.classList.remove(colorClass);
+        colorClass = [...card.classList].find((c) => c.startsWith('pp-game-card--')) || '';
+        if (colorClass) overlay.classList.add(colorClass);
+        overlay.classList.add('active');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('pp-info-open');
+        closeBtn.focus();
+      };
+
+      document.querySelectorAll('.pp-game-card__info-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+          // Não deixa o clique chegar ao cartão (que abriria o jogo)
+          event.stopPropagation();
+          if (window.ppAudio) window.ppAudio.playClick();
+          open(btn.closest('.pp-game-card'), btn);
+        });
+      });
+
+      closeBtn.addEventListener('click', close);
+      overlay.addEventListener('click', (event) => {
+        if (event.target === overlay) close();
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') close();
       });
     }
 
