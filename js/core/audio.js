@@ -9,10 +9,10 @@
 // 'jogo' vale para as telas dos jogos: 0 = sem música, para a criança ouvir bem a voz.
 // Se quiser música bem baixinha dentro dos jogos, use um valor pequeno, como 0.03.
 const PP_MUSIC_VOLUMES = {
-  inicio: 0.18,
-  jogos: 0.18,
-  conquistas: 0.18,
-  sobre: 0.18,
+  inicio: 0.12,
+  jogos: 0.12,
+  conquistas: 0.12,
+  sobre: 0.12,
   jogo: 0
 };
 

@@ -9,18 +9,13 @@
 
 (function () {
   const STORAGE_KEY = 'pp_avatar';
-  const DEFAULT_ID = 'patiti';
+  const DEFAULT_ID = 'gato-tom';
 
   // Lista de personagens. O primeiro é o padrão (o avatar que já existia no site).
   const CHARACTERS = [
-    { id: 'patati', name: 'Patatí', src: 'assets/images/avatar/avatar_patati.jpg' },
-    { id: 'patata', name: 'Patatá', src: 'assets/images/avatar/avatar_patata.jpg' },
-    { id: 'floffy', name: 'Floffy', src: 'assets/images/avatar/avatar_floffy.jpg' },
-    { id: 'quasi', name: 'Quasi', src: 'assets/images/avatar/avatar_quasi.jpg' },
-    { id: 'nutricia', name: 'Nutrícia', src: 'assets/images/avatar/avatar_nutricia.jpg' },
-    { id: 'alegra', name: 'Alegra', src: 'assets/images/avatar/avatar_alegra.jpg' },
-    { id: 'amargo-agruras', name: 'Amargo Agruras', src: 'assets/images/avatar/avatar_amargo.jpg' },
-    { id: 'gato-tom', name: 'Gato Tom', src: 'assets/images/avatar/avatar_gato_tom.svg' }
+    { id: 'gato-tom', name: 'Gato Tom', src: 'assets/images/avatar/avatar_gato_tom.svg' },
+    { id: 'borboleta', name: 'Borboleta', src: 'assets/images/avatar/avatar_borboleta.png' },
+    { id: 'girafa', name: 'Girafa', src: 'assets/images/avatar/avatar_girafa.png' }
   ];
   
   const find = (id) => CHARACTERS.find((c) => c.id === id);

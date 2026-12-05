@@ -203,7 +203,23 @@
   .pp-cw-slot { height: 3.25rem; font-size: 1.45rem; border-radius: 0.625rem; border-width: 0.1562rem; }
   .pp-cw-tile { width: 3.25rem; height: 3.25rem; font-size: 1.6rem; }
   .pp-cw-table { padding: 1rem 0.5rem 0.8rem; }
-  .pp-cw-board { gap: 0.35rem; padding: 0.55rem; }
+  .pp-cw-board {
+      width: 100%;
+      box-sizing: border-box;
+      gap: 0.25rem;
+      padding: 0.4rem;
+      justify-content: center;
+  }
+
+  .pp-cw-slot {
+    height: 3.25rem;
+    font-size: 1.45rem;
+    border-radius: 0.625rem;
+    border-width: 0.1562rem;
+
+    flex: 0 1 4rem;
+    min-width: 2.3rem;
+}
 }
 
 /* Patati ajudante escondido até a palavra ser montada */

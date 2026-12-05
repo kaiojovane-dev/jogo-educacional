@@ -122,7 +122,7 @@
         this.trail.appendChild(ppEl('span', c));
       });
       this.walker = ppEl('img', 'pp-ad-walker');
-      this.walker.src = ppAsset('assets/images/personagens/patati_avatar_helper.png');
+      this.walker.src = ppAsset('assets/images/avatar/avatar_gato_tom.svg');
       this.walker.alt = '';
       path.appendChild(this.walker);
       this.stageEl.insertBefore(this.trail, this.stageEl.firstChild);
