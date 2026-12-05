@@ -25,6 +25,14 @@ class PPAudioSystem {
     this.muted = false;
 
     this.volume = 0.8;
+    // Voz Yasmin (ElevenLabs) via função da Vercel
+    this.useYasmin = true;
+    this.voiceEndpoint = '/api/tts'; // ajustar se sua função tiver outro nome
+    this.voiceCache = new Map();
+    this.voiceAudio = null;
+    this.voiceController = null;
+    this.voiceToken = 0;
+    this.sentenceCache = new Map();
 
     // Cache de efeitos sonoros locais
     this.audioCache = {
@@ -289,13 +297,69 @@ class PPAudioSystem {
     });
   }
 
-  // Interrompe qualquer fala em andamento
+    // Interrompe qualquer fala em andamento
   stopSpeech() {
+    this.voiceToken++;
+    if (this.voiceController) {
+      this.voiceController.abort();
+      this.voiceController = null;
+    }
+    if (this.voiceAudio) {
+      this.voiceAudio.pause();
+      this.voiceAudio = null;
+    }
     if (this.synth) this.synth.cancel();
+  }
+  // 6. Narração: tenta a voz Yasmin e, se falhar, usa a voz do navegador
+  speak(text, onEnd = null, options = {}) {
+    if (!text || !this.canPlay()) {
+      if (onEnd) onEnd();
+      return;
+    }
+    if (!this.useYasmin) {
+      this.speakBrowser(text, onEnd, options);
+      return;
+    }
+    this.stopSpeech();
+    this.speakYasmin(String(text), onEnd, options, this.voiceToken);
+  }
+
+  async speakYasmin(text, onEnd, options, token) {
+    try {
+      let url = this.voiceCache.get(text);
+      if (!url) {
+        this.voiceController = new AbortController();
+        const res = await fetch(this.voiceEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text }),
+          signal: this.voiceController.signal
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const blob = await res.blob();
+        url = URL.createObjectURL(blob);
+        this.voiceCache.set(text, url);
+      }
+      if (token !== this.voiceToken) return; // outra fala começou nesse meio tempo
+
+      const audio = new Audio(url);
+      audio.volume = this.volume;
+      this.voiceAudio = audio;
+      audio.onended = () => {
+        if (token !== this.voiceToken) return;
+        this.voiceAudio = null;
+        if (onEnd) onEnd();
+      };
+      await audio.play();
+    } catch (e) {
+      if (e.name === 'AbortError' || token !== this.voiceToken) return;
+      console.warn('Yasmin falhou:', e);
+      this.speakBrowser(text, onEnd, options);
+    }
   }
 
   // 6. Narração em português brasileiro (cancela a fala anterior)
-  speak(text, onEnd = null, options = {}) {
+  speakBrowser(text, onEnd = null, options = {}) {
     if (!text || !this.canPlay() || !this.synth) {
       if (onEnd) onEnd();
       return;
@@ -320,6 +384,73 @@ class PPAudioSystem {
       this.synth.speak(utterance);
     } catch (e) {
       if (onEnd) onEnd();
+    }
+  }
+    // Tempo de início e fim de cada palavra, a partir do alinhamento da ElevenLabs
+  wordTimes(al) {
+    const out = [];
+    let cur = null;
+    al.characters.forEach((ch, i) => {
+      if (/\s/.test(ch)) {
+        if (cur) { out.push(cur); cur = null; }
+        return;
+      }
+      if (!cur) cur = { start: al.character_start_times_seconds[i], end: al.character_end_times_seconds[i] };
+      else cur.end = al.character_end_times_seconds[i];
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  // Toca só uma palavra recortada de dentro da frase completa (pronúncia com contexto)
+  async playWordInSentence(sentence, index, onFail) {
+    if (!this.canPlay()) return;
+    this.stopSpeech();
+    const token = this.voiceToken;
+    try {
+      let info = this.sentenceCache.get(sentence);
+      if (!info) {
+        const res = await fetch(this.voiceEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: sentence, timestamps: true })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const bin = atob(data.audio_base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+        info = { url, words: this.wordTimes(data.alignment) };
+        this.sentenceCache.set(sentence, info);
+      }
+      if (token !== this.voiceToken) return;
+
+      const w = info.words[index];
+      if (!w) throw new Error('palavra não encontrada');
+
+      const audio = new Audio(info.url);
+      audio.volume = this.volume;
+      audio.playbackRate = 0.9;
+      this.voiceAudio = audio;
+      await new Promise((resolve, reject) => {
+        audio.addEventListener('loadedmetadata', resolve, { once: true });
+        audio.addEventListener('error', reject, { once: true });
+      });
+      if (token !== this.voiceToken) return;
+
+      audio.currentTime = Math.max(0, w.start - 0.05);
+      await audio.play();
+      const stopAt = w.end + 0.12;
+      const timer = setInterval(() => {
+        if (token !== this.voiceToken || audio.paused || audio.currentTime >= stopAt) {
+          clearInterval(timer);
+          audio.pause();
+        }
+      }, 20);
+    } catch (e) {
+      if (token !== this.voiceToken) return;
+      if (onFail) onFail();
     }
   }
 

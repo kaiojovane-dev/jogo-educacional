@@ -135,10 +135,43 @@ class DetetivesDosSonsGame {
     this.timers.forEach(clearTimeout);
     this.timers = [];
   }
+    // Fala um texto e só continua quando a fala termina (com limite de segurança)
+  speakThen(text, next, maxMs = 8000) {
+    let done = false;
+    const go = () => {
+      if (done) return;
+      done = true;
+      this.later(next, 500);
+    };
+    if (window.ppAudio) {
+      window.ppAudio.speak(text, go);
+      this.later(go, maxMs);
+    } else {
+      go();
+    }
+  }
+    // Frases de elogio variadas (sem repetir a palavra, nunca a mesma duas vezes seguidas)
+  praise() {
+    const frases = [
+      "Muito bem, detetive! Você acertou!",
+      "Isso mesmo! Parabéns!",
+      "Excelente! Que olhar de detetive!",
+      "Você é demais! Acertou de novo!",
+      "Fantástico! Continue assim!",
+      "Parabéns! Você descobriu a pista certa!"
+    ];
+    let i;
+    do {
+      i = Math.floor(Math.random() * frases.length);
+    } while (frases.length > 1 && i === this.lastPraise);
+    this.lastPraise = i;
+    return frases[i];
+  }
 
   // Chamado pelo roteador ao sair da tela do jogo
-  pause() {
+    pause() {
     this.clearTimers();
+    if (window.ppAudio) window.ppAudio.stopSpeech();
   }
 
   // Inicializa o jogo e as 10 rodadas
@@ -152,10 +185,12 @@ class DetetivesDosSonsGame {
     this.correctPositions = this.createBalancedPositions(); // Distribui as respostas corretas entre as quatro posições
        this.renderRound({ speakWord: false });
 
-    if (window.ppAudio) {
-      window.ppAudio.speak("Bem-vindo ao jogo Detetives dos Sons! Olhe a figura, ouça o nome dela e toque na palavra que está escrita certinha!");
-      // espera a instrução terminar antes de falar a palavra
-      this.later(() => this.speakCurrentWord(), 10000);
+        if (window.ppAudio) {
+      this.speakThen(
+        "Bem-vindo ao jogo Detetives dos Sons! Olhe a figura, ouça o nome dela e toque na palavra que está escrita certinha!",
+        () => this.speakCurrentWord(),
+        15000
+      );
     }
   }
   
@@ -191,11 +226,11 @@ class DetetivesDosSonsGame {
     return this.rounds[this.currentIndex];
   }
 
-  // Reproduz a pronúncia clara da palavra da atividade
+    // Reproduz a palavra da atividade dentro de uma frase, para a voz pronunciar certo
   speakCurrentWord() {
     const round = this.getCurrentRound();
     if (round && window.ppAudio) {
-      window.ppAudio.speakWord(round.word);
+      window.ppAudio.speak(`A palavra é ${round.word}.`, null, { rate: 0.85 });
     }
   }
 
@@ -323,19 +358,20 @@ class DetetivesDosSonsGame {
         scoreBadge.textContent = `${this.score} Pontos`;
       }
 
-      // Feedback sonoro e falado
+            // Feedback sonoro e falado; só avança quando a fala terminar
+      const advance = () => {
+        this.currentIndex++;
+        this.renderRound();
+      };
+
       if (window.ppAudio) {
         window.ppAudio.playSuccess();
         this.later(() => {
-          window.ppAudio.speak(`Muito bem! A palavra é ${round.correct}!`);
+          this.speakThen(this.praise(), advance);
         }, 150);
+      } else {
+        this.later(advance, 1500);
       }
-
-      // Avança para a próxima atividade após a celebração
-      this.later(() => {
-        this.currentIndex++;
-        this.renderRound();
-      }, 1500);
 
     } else {
       // Feedback de erro não-punitivo
