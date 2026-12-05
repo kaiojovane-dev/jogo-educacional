@@ -195,7 +195,7 @@
           chip.addEventListener('click', () => {
             if (placed.includes(p)) return;
             placed.push(p);
-            sayWord(p.text);
+            sayWord(p.text, p.id, activity.sentence);
             this.clearFeedbackIfError();
             draw();
           });
@@ -285,7 +285,7 @@
           [...sorted, letters.length].forEach((end) => {
             const word = letters.slice(start, end).join('');
             const chip = this.wordChip(word, 'is-preview');
-            chip.addEventListener('click', () => sayWord(word));
+            chip.addEventListener('click', () => sayWord(word, activity.words.findIndex((x) => clean(x) === word), activity.sentence));
             preview.appendChild(chip);
             start = end;
           });

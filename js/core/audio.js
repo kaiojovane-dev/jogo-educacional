@@ -32,6 +32,7 @@ class PPAudioSystem {
     this.voiceAudio = null;
     this.voiceController = null;
     this.voiceToken = 0;
+    this.sentenceCache = new Map();
 
     // Cache de efeitos sonoros locais
     this.audioCache = {
@@ -383,6 +384,73 @@ class PPAudioSystem {
       this.synth.speak(utterance);
     } catch (e) {
       if (onEnd) onEnd();
+    }
+  }
+    // Tempo de início e fim de cada palavra, a partir do alinhamento da ElevenLabs
+  wordTimes(al) {
+    const out = [];
+    let cur = null;
+    al.characters.forEach((ch, i) => {
+      if (/\s/.test(ch)) {
+        if (cur) { out.push(cur); cur = null; }
+        return;
+      }
+      if (!cur) cur = { start: al.character_start_times_seconds[i], end: al.character_end_times_seconds[i] };
+      else cur.end = al.character_end_times_seconds[i];
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+
+  // Toca só uma palavra recortada de dentro da frase completa (pronúncia com contexto)
+  async playWordInSentence(sentence, index, onFail) {
+    if (!this.canPlay()) return;
+    this.stopSpeech();
+    const token = this.voiceToken;
+    try {
+      let info = this.sentenceCache.get(sentence);
+      if (!info) {
+        const res = await fetch(this.voiceEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: sentence, timestamps: true })
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        const bin = atob(data.audio_base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+        info = { url, words: this.wordTimes(data.alignment) };
+        this.sentenceCache.set(sentence, info);
+      }
+      if (token !== this.voiceToken) return;
+
+      const w = info.words[index];
+      if (!w) throw new Error('palavra não encontrada');
+
+      const audio = new Audio(info.url);
+      audio.volume = this.volume;
+      audio.playbackRate = 0.9;
+      this.voiceAudio = audio;
+      await new Promise((resolve, reject) => {
+        audio.addEventListener('loadedmetadata', resolve, { once: true });
+        audio.addEventListener('error', reject, { once: true });
+      });
+      if (token !== this.voiceToken) return;
+
+      audio.currentTime = Math.max(0, w.start - 0.05);
+      await audio.play();
+      const stopAt = w.end + 0.12;
+      const timer = setInterval(() => {
+        if (token !== this.voiceToken || audio.paused || audio.currentTime >= stopAt) {
+          clearInterval(timer);
+          audio.pause();
+        }
+      }, 20);
+    } catch (e) {
+      if (token !== this.voiceToken) return;
+      if (onFail) onFail();
     }
   }
 
