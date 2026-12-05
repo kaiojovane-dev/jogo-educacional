@@ -321,7 +321,7 @@
           this.submit(ok, {
             chosen: text,
             success: `Você achou! O certo é "${activity.fix.join(' ')}": ${activity.sentence}`,
-            successSpeech: `Você achou! O certo é ${activity.fix.join(' ')}. ${activity.sentence}`,
+            successSpeech: `Você achou! O certo é: ${activity.fix.join(', ')}. Então, a frase fica assim: ${activity.sentence}`,
             error: `"${text}" está escrito certinho. Procure duas palavras juntas!`,
             reveal: `As palavras grudadas eram "${activity.words[activity.wrongIndex].replace(/[.,!?]/g, '')}". O certo é "${activity.fix.join(' ')}".`
           });

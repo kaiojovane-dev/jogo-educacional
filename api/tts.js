@@ -1,3 +1,21 @@
+// Palavras que a voz lê errado: a chave é a palavra como o jogo escreve
+// (minúscula, sem acento) e o valor é como a voz deve ler.
+const PRONUNCIAS = {
+  leite: "lêite",
+  bola: "bóla",
+  peixe: "pêixe"
+};
+
+function ajustarPronuncia(texto) {
+  let resultado = String(texto);
+
+  for (const [errada, certa] of Object.entries(PRONUNCIAS)) {
+    const regex = new RegExp(`(?<![\\p{L}])${errada}(?![\\p{L}])`, "giu");
+    resultado = resultado.replace(regex, certa);
+  }
+
+  return resultado;
+}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -30,6 +48,8 @@ export default async function handler(req, res) {
       });
     }
 
+    const falado = ajustarPronuncia(text);
+
     const response = await fetch(
       `https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_128`,
       {
@@ -40,7 +60,7 @@ export default async function handler(req, res) {
           "Accept": "audio/mpeg"
         },
         body: JSON.stringify({
-          text,
+          text: falado,
           model_id: "eleven_multilingual_v2",
           voice_settings: {
             stability: 0.6,
