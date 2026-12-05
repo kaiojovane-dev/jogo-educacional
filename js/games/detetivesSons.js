@@ -150,6 +150,23 @@ class DetetivesDosSonsGame {
       go();
     }
   }
+    // Frases de elogio variadas (sem repetir a palavra, nunca a mesma duas vezes seguidas)
+  praise() {
+    const frases = [
+      "Muito bem, detetive! Você acertou!",
+      "Isso mesmo! Parabéns!",
+      "Excelente! Que olhar de detetive!",
+      "Você é demais! Acertou de novo!",
+      "Fantástico! Continue assim!",
+      "Parabéns! Você descobriu a pista certa!"
+    ];
+    let i;
+    do {
+      i = Math.floor(Math.random() * frases.length);
+    } while (frases.length > 1 && i === this.lastPraise);
+    this.lastPraise = i;
+    return frases[i];
+  }
 
   // Chamado pelo roteador ao sair da tela do jogo
     pause() {
