@@ -51,6 +51,20 @@
 
   const clean = (w) => w.replace(/[.,!?]/g, '').toLowerCase();
 
+
+  // Palavras que a voz pronuncia errado: escreva do jeito que a Yasmin deve ler
+  // (descubra testando na ElevenLabs). Exemplo: 'palavra': 'grafia para a voz',
+  const FALA = {
+  };
+
+  // Fala uma palavra solta com inicial maiúscula e ponto final, que dá contexto à voz
+  const sayWord = (w) => {
+    if (!window.ppAudio) return;
+    const key = clean(w);
+    const text = FALA[key] || (key.charAt(0).toUpperCase() + key.slice(1) + '.');
+    window.ppAudio.speak(text, null, { rate: 0.85 });
+  };
+
   class GatoMeboloGame extends PPGameBase {
     constructor() {
       super({
@@ -181,7 +195,7 @@
           chip.addEventListener('click', () => {
             if (placed.includes(p)) return;
             placed.push(p);
-            if (window.ppAudio) window.ppAudio.speakWord(clean(p.text));
+            sayWord(p.text);
             this.clearFeedbackIfError();
             draw();
           });
@@ -271,7 +285,7 @@
           [...sorted, letters.length].forEach((end) => {
             const word = letters.slice(start, end).join('');
             const chip = this.wordChip(word, 'is-preview');
-            chip.addEventListener('click', () => window.ppAudio && window.ppAudio.speakWord(word));
+            chip.addEventListener('click', () => sayWord(word));
             preview.appendChild(chip);
             start = end;
           });
