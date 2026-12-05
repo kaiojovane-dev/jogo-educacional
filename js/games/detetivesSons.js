@@ -209,11 +209,11 @@ class DetetivesDosSonsGame {
     return this.rounds[this.currentIndex];
   }
 
-  // Reproduz a pronúncia clara da palavra da atividade
+    // Reproduz a palavra da atividade dentro de uma frase, para a voz pronunciar certo
   speakCurrentWord() {
     const round = this.getCurrentRound();
     if (round && window.ppAudio) {
-      window.ppAudio.speakWord(round.word);
+      window.ppAudio.speak(`A palavra é ${round.word}.`, null, { rate: 0.85 });
     }
   }
 
