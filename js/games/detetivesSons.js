@@ -367,7 +367,7 @@ class DetetivesDosSonsGame {
       if (window.ppAudio) {
         window.ppAudio.playSuccess();
         this.later(() => {
-          this.speakThen(`Muito bem! A palavra é ${round.correct}!`, advance);
+          this.speakThen(this.praise(), advance);
         }, 150);
       } else {
         this.later(advance, 1500);
