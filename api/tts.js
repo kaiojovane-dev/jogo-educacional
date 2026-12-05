@@ -1,10 +1,6 @@
 // Palavras que a voz lê errado: a chave é a palavra como o jogo escreve
 // (minúscula, sem acento) e o valor é como a voz deve ler.
-const PRONUNCIAS = {
-  leite: "lêite",
-  bola: "bóla",
-  peixe: "pêixe"
-};
+const PRONUNCIAS = {};
 
 function ajustarPronuncia(texto) {
   let resultado = String(texto);
@@ -54,7 +50,7 @@ export default async function handler(req, res) {
         },
         body: JSON.stringify({
           text: falado,
-          model_id: "eleven_multilingual_v2",
+          model_id: "eleven_v4",
           voice_settings: {
             stability: 0.6,
             similarity_boost: 0.8,

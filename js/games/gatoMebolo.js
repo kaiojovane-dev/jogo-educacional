@@ -58,7 +58,7 @@
   };
 
   // Fala uma palavra solta com inicial maiúscula e ponto final, que dá contexto à voz
-  const sayWord = (w) => {
+      const sayWord = (w) => {
     if (!window.ppAudio) return;
     const key = clean(w);
     const text = FALA[key] || (key.charAt(0).toUpperCase() + key.slice(1) + '.');
