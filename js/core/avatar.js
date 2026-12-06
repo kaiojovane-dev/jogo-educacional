@@ -15,6 +15,7 @@
   const CHARACTERS = [
     { id: 'gato-tom', name: 'Gato Tom', src: 'assets/images/avatar/avatar_gato_tom.svg' },
     { id: 'borboleta', name: 'Borboleta', src: 'assets/images/avatar/avatar_borboleta.png' },
+    { id: 'cachorro', name: 'Cachorro', src: 'assets/images/avatar/avatar_cachorro.png' },
     { id: 'girafa', name: 'Girafa', src: 'assets/images/avatar/avatar_girafa.png' }
   ];
   

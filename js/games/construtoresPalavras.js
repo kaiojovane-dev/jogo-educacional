@@ -213,8 +213,8 @@
         this.submit(ok, {
           topic,
           chosen: built,
-          success: `Parabéns, construtor! Você montou ${activity.word}!`,
-          successSpeech: `Parabéns! Você montou ${activity.word.toLowerCase()}!`,
+          success: `Parabéns, construtor! Você montou a palavra ${activity.word}!`,
+          successSpeech: `Parabéns! Você montou a palavra ${activity.word.toLowerCase()}!`,
           error,
           reveal: `A palavra é ${activity.word} (${activity.syllables.join('-')}).`,
           revealSpeech: `A palavra é ${activity.word.toLowerCase()}.`

@@ -26,22 +26,22 @@
     {
       pattern: '_ATO', answer: 'G', options: ['G', 'GU'], word: 'GATO',
       context: 'O {w} dorme no sofá.',
-      rule: 'Antes de A, O e U, o G sozinho já faz o som de GA: GATO.'
+      rule: 'Antes de A, O e U, o G sozinho já faz o som de GA, GO e GU: GATO.'
     },
     {
       pattern: '_ITARRA', answer: 'GU', options: ['G', 'GU'], word: 'GUITARRA',
       context: 'O músico toca {w}.',
-      rule: 'Antes de E e I, usamos GU para fazer o som de GUI: GUITARRA.'
+      rule: 'Para fazer o som de GUI antes do I, usamos GU: GUITARRA!'
     },
     {
       pattern: '_ASA', answer: 'C', options: ['C', 'QU'], word: 'CASA',
       context: 'Eu moro em uma {w} amarela.',
-      rule: 'Antes de A, O e U, o C faz o som de CA: CASA.'
+      rule: 'Antes de A, O e U, usamos C para fazer o som de CA, CO e CU: CASA!'
     },
     {
       pattern: '_EIJO', answer: 'QU', options: ['C', 'QU'], word: 'QUEIJO',
       context: 'O ratinho adora {w}.',
-      rule: 'Antes de E e I, usamos QU para fazer o som de QUE: QUEIJO.'
+      rule: 'Para fazer o som de QUE antes do E, usamos QU: QUEIJO!'
     },
     {
       pattern: 'FO_ETE', answer: 'GU', options: ['G', 'GU', 'C', 'QU'], word: 'FOGUETE',
