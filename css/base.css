@@ -91,10 +91,49 @@ body[data-page="sobre"] .pp-scenery::before {
 }
 
 body[data-page="game-detetives"] .pp-scenery { background-image: url('../assets/images/fundos/detetives.jpg'); background-image: image-set(url('../assets/images/fundos/detetives.webp') type('image/webp'), url('../assets/images/fundos/detetives.jpg') type('image/jpeg')); background-color: #9fdcfb; }
+body[data-page="game-detetives"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+
 body[data-page="game-mebolo"] .pp-scenery { background-image: url('../assets/images/fundos/mebolo.jpg'); background-image: image-set(url('../assets/images/fundos/mebolo.webp') type('image/webp'), url('../assets/images/fundos/mebolo.jpg') type('image/jpeg')); background-color: #c8f3dc; }
+body[data-page="game-mebolo"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+
 body[data-page="game-construtores"] .pp-scenery { background-image: url('../assets/images/fundos/construtores.jpg'); background-image: image-set(url('../assets/images/fundos/construtores.webp') type('image/webp'), url('../assets/images/fundos/construtores.jpg') type('image/jpeg')); background-color: #ffe1b8; }
+body[data-page="game-construtores"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+
 body[data-page="game-aventura"] .pp-scenery { background-image: url('../assets/images/fundos/aventura.jpg'); background-image: image-set(url('../assets/images/fundos/aventura.webp') type('image/webp'), url('../assets/images/fundos/aventura.jpg') type('image/jpeg')); background-color: #bfe9fb; }
+body[data-page="game-aventura"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
+
 body[data-page="game-missao"] .pp-scenery { background-image: url('../assets/images/fundos/missao.jpg'); background-image: image-set(url('../assets/images/fundos/missao.webp') type('image/webp'), url('../assets/images/fundos/missao.jpg') type('image/jpeg')); background-color: #8a5ad8; }
+body[data-page="game-missao"] .pp-scenery::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.20);
+    pointer-events: none;
+}
 
 /* --------------------------------------------------------------------------
    ESTRUTURA GERAL DA APLICAÇÃO (Single Page Layout)
