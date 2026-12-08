@@ -6,6 +6,13 @@ Plataforma educacional infantil com cinco minijogos para crianças em fase de al
 
 > **Status do projeto.** Versão final do projeto (1.0). Pode ser usado como apoio à prática em sala de aula, em aulas particulares ou em casa. A página de conquistas ajuda a escolher atividades para revisão.
 
+## Integrantes do grupo
+
+- Kaio Jovane Rocha de Oliveira
+- Luiz Gabriel Abreu Oliveira
+- Maria Luiza Ramalho Dias
+- Vívian Petrille da Silva
+
 ## Sumário
 
 - [Como jogar](#como-jogar)
