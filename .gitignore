@@ -11,3 +11,9 @@ desktop.ini
 # Dependências e logs (caso alguma ferramenta seja usada localmente)
 node_modules/
 *.log
+
+# Variáveis locais e configuração da Vercel
+.env
+.env.*
+!.env.example
+.vercel/
